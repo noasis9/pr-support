@@ -7,7 +7,8 @@
     - iPhone / iPad  -> App Store
     - Android        -> Play Store (dès que PLAY_STORE_PUBLIC = true ; sinon message « bientôt sur Android »)
     - ordinateur     -> cette page, avec un QR code à scanner (2026-11-25, qrcode.js = bibliothèque libre « qrcode-generator », licence MIT,
-                         le QR reprend la MÊME adresse étiquetée : le téléphone qui scanne arrive sur cette page et part vers son magasin)
+                         le QR reprend l'adresse étiquetée avec le suffixe « -qr » (10kchamps -> 10kchamps-qr, sauf si la source finit déjà par -qr) :
+                         le téléphone qui scanne arrive sur cette page et part vers son magasin ; QR = source « ordinateur », lien = source « mobile »)
                          + les boutons des deux magasins en dessous
   Les boutons restent visibles en secours si la redirection automatique ne se fait pas.
   2026-11-19 : la fiche Google Play est publique, et la page ÉTIQUETTE chaque lien avec sa source : https://prapp.fr/telecharger?s=<source>
@@ -124,7 +125,10 @@
         // Ordinateur : QR code vers CETTE page avec la même étiquette (le téléphone qui scanne est ensuite
         // renvoyé vers son magasin). Correction d'erreurs « H » pour laisser la place au logo.
         try {
-          var adresse = 'https://prapp.fr/telecharger?s=' + encodeURIComponent(source);
+          // Étiquette PROPRE au QR code : « <source>-qr » (ex. 10kchamps-qr) pour compter à part ce qui vient du QR
+          // (ordinateur -> téléphone) et ce qui vient du lien (téléphone). 30 caractères au plus (limite d'Apple).
+          var sourceQR = /-qr$/.test(source) ? source : source.slice(0, 27) + '-qr';
+          var adresse = 'https://prapp.fr/telecharger?s=' + encodeURIComponent(sourceQR);
           var qr = qrcode(0, 'H');
           qr.addData(adresse);
           qr.make();
