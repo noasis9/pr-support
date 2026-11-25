@@ -6,7 +6,9 @@
   tout de suite vers le bon magasin :
     - iPhone / iPad  -> App Store
     - Android        -> Play Store (dès que PLAY_STORE_PUBLIC = true ; sinon message « bientôt sur Android »)
-    - ordinateur     -> cette page, avec les boutons des deux magasins
+    - ordinateur     -> cette page, avec un QR code à scanner (2026-11-25, qrcode.js = bibliothèque libre « qrcode-generator », licence MIT,
+                         le QR reprend la MÊME adresse étiquetée : le téléphone qui scanne arrive sur cette page et part vers son magasin)
+                         + les boutons des deux magasins en dessous
   Les boutons restent visibles en secours si la redirection automatique ne se fait pas.
   2026-11-19 : la fiche Google Play est publique, et la page ÉTIQUETTE chaque lien avec sa source : https://prapp.fr/telecharger?s=<source>
   (instagram, mail-bouton, mail-qr, klikego-bouton, klikego-qr, site-menu, site-haut, site-bas…). Sans `s` (lien partagé par l'app) : `invitation-app`.
@@ -59,6 +61,9 @@
       .principal { background: #005bfd; color: #fff; margin-bottom: 12px; }
       .secondaire { background: #fff; color: #005bfd; border: 1.5px solid #c9d6f2; margin-bottom: 12px; }
       .bientot { background: #eef2fa; color: #6b7585; cursor: default; }
+      .qr { display: none; margin: 0 auto 22px; width: 220px; height: 220px; }
+      .qr svg { display: block; width: 100%; height: 100%; }
+      .ou { margin: 4px 0 14px; font-size: 13px; line-height: 19px; color: #6b7585; display: none; }
       .aide { margin: 18px 0 0; font-size: 13px; line-height: 19px; color: #6b7585; }
       .aide a { color: #005bfd; font-weight: 700; }
     </style>
@@ -69,11 +74,14 @@
       <div class="corps">
         <h1 id="titre">Télécharge PR</h1>
         <p id="texte">Le réseau social des coureurs : découvre des courses, partage tes résultats et cours avec tes amis.</p>
+        <div class="qr" id="qr" role="img" aria-label="QR code pour télécharger PR"></div>
+        <p class="ou" id="ou">ou ouvre directement :</p>
         <a class="bouton principal" id="ios" href="https://apps.apple.com/app/pr/id6817038274">Télécharger sur l'App Store</a>
         <a class="bouton secondaire" id="android" href="https://play.google.com/store/apps/details?id=com.prapp.running">Télécharger sur Google Play</a>
         <p class="aide" id="aide"></p>
       </div>
     </div>
+    <script src="qrcode.js"></script>
     <script>
       // Jeton de campagne Apple (« pt »), le même pour toutes les campagnes (App Store Connect > Analyse > Campagnes).
       var JETON_APPLE = '129527401';
@@ -112,6 +120,34 @@
         texte.textContent = 'Redirection vers Google Play…';
         boutonIOS.style.display = 'none';
         window.location.replace(PLAY_STORE);
+      } else if (typeof qrcode === 'function') {
+        // Ordinateur : QR code vers CETTE page avec la même étiquette (le téléphone qui scanne est ensuite
+        // renvoyé vers son magasin). Correction d'erreurs « H » pour laisser la place au logo.
+        try {
+          var adresse = 'https://prapp.fr/telecharger?s=' + encodeURIComponent(source);
+          var qr = qrcode(0, 'H');
+          qr.addData(adresse);
+          qr.make();
+          var n = qr.getModuleCount();
+          var cases = '';
+          for (var y = 0; y < n; y++) {
+            for (var x = 0; x < n; x++) {
+              if (qr.isDark(y, x)) cases += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+            }
+          }
+          var cote = n * 0.22;            // logo : 22 % de la largeur (≈ 5 % de la surface)
+          var tuile = cote * 1.2;         // cadre blanc autour du logo
+          var pos = (n - tuile) / 2;
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges">' +
+            '<rect width="' + n + '" height="' + n + '" fill="#fff"/><g fill="#000">' + cases + '</g>' +
+            '<rect x="' + pos + '" y="' + pos + '" width="' + tuile + '" height="' + tuile + '" rx="' + tuile * 0.24 + '" fill="#fff"/>' +
+            '<clipPath id="arrondi"><rect x="' + (pos + (tuile - cote) / 2) + '" y="' + (pos + (tuile - cote) / 2) + '" width="' + cote + '" height="' + cote + '" rx="' + cote * 0.22 + '"/></clipPath>' +
+            '<image href="icone-pr.png" x="' + (pos + (tuile - cote) / 2) + '" y="' + (pos + (tuile - cote) / 2) + '" width="' + cote + '" height="' + cote + '" clip-path="url(#arrondi)"/></svg>';
+          document.getElementById('qr').innerHTML = svg;
+          document.getElementById('qr').style.display = 'block';
+          document.getElementById('ou').style.display = 'block';
+          texte.textContent = 'Scanne ce QR code avec l’appareil photo de ton téléphone pour télécharger PR.';
+        } catch (e) { /* sans QR, les deux boutons restent affichés */ }
       }
     </script>
   </body>
