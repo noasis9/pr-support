@@ -4,10 +4,10 @@
    la progression du coureur, chaque section est un kilomètre.
    ═══════════════════════════════════════════════════════════ */
 
-/* ── Barre du haut : la montre (bandeau agrandi de 50 %) ── */
-html{scroll-padding-top:120px}
-nav.haut .in{gap:20px;padding:22px var(--marge)}
-nav.haut .logo img{height:44px}
+/* ── Barre du haut : la montre (bandeau réduit de 20 % le 2026-12-05) ── */
+html{scroll-padding-top:96px}
+nav.haut .in{gap:20px;padding:13px var(--marge)}
+nav.haut .logo img{height:36px}
 .nav-droite{flex:none;display:flex;align-items:center;gap:10px}
 .store-mini{
   display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 16px 0 13px;border-radius:15px;
@@ -19,21 +19,21 @@ nav.haut .logo img{height:44px}
 .store-mini small{display:block;font-size:10px;font-weight:500;opacity:.85;line-height:1.1}
 .store-mini b{display:block;font-size:16px;font-weight:700;line-height:1.15;white-space:nowrap}
 nav.haut .contact{
-  flex:none;padding:14px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;
+  flex:none;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;
   color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);transition:background .2s;
 }
 nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 .montre{
-  display:flex;align-items:center;gap:0;margin:0 auto;padding:9px 8px;border-radius:22px;color:#fff;
+  display:flex;align-items:center;gap:0;margin:0 auto;padding:6px 6px;border-radius:18px;color:#fff;
   background:rgba(0,12,60,.32);border:1px solid rgba(255,255,255,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
 }
-.m-bloc{padding:0 20px;display:flex;flex-direction:column;line-height:1.1;min-width:104px}
+.m-bloc{padding:0 18px;display:flex;flex-direction:column;line-height:1.1;min-width:94px}
 .m-bloc + .m-bloc{border-left:1px solid rgba(255,255,255,.16)}
-.m-bloc small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.m-bloc b{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.m-bloc small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.m-bloc b{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
 .m-bloc i{font-style:normal;font-size:14px;font-weight:600;opacity:.75}
-.m-temps b{font-size:28px}
+.m-temps b{font-size:23px}
 .coeur{color:#FF6B81;margin-right:5px;display:inline-block}
 @media (prefers-reduced-motion:no-preference){
   .coeur{animation:bat var(--bat,1s) ease-in-out infinite}
@@ -43,7 +43,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 .progression i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,#F6D978);box-shadow:0 0 10px rgba(255,255,255,.7)}
 
 /* ── Piste latérale ── */
-.piste{position:fixed;right:22px;top:150px;bottom:34px;width:44px;z-index:50;pointer-events:none}
+.piste{position:fixed;right:22px;top:126px;bottom:34px;width:44px;z-index:50;pointer-events:none}
 .piste .rail{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:9px;background:rgba(120,140,185,.28);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .piste .rempli{position:absolute;left:0;right:0;top:0;height:0;border-radius:9px;background:linear-gradient(180deg,#4C8DFF,#005BFD 60%,#E3B649)}
 .bornes{position:absolute;inset:0}
@@ -74,7 +74,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 
 /* ── Notification « tour » ── */
 .tour{
-  position:fixed;left:50%;top:126px;z-index:70;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+  position:fixed;left:50%;top:102px;z-index:70;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
   display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;
   background:#0B0B0F;color:#fff;font-weight:700;font-size:14.5px;white-space:nowrap;
   box-shadow:0 18px 40px rgba(0,10,50,.35);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);
@@ -95,7 +95,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* ═════ KM 0 · Départ ═════ */
 .depart{
   position:relative;overflow:hidden;color:#fff;background:var(--degrade);
-  padding:170px 0 96px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:140px 0 96px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
 }
 .depart::after{ /* la ligne de départ peinte au sol */
   content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
@@ -428,7 +428,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 @media (max-width:1000px){
   .piste{display:none}
   .m-allure{display:none}
-  .depart{padding:150px 0 90px;min-height:0}
+  .depart{padding:124px 0 90px;min-height:0}
   .depart .wrap{grid-template-columns:1fr;gap:20px}
   .col-visuel{height:460px;max-width:440px;width:100%;justify-self:center}
   .tel-depart{width:200px}
@@ -443,19 +443,19 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .duel .x{justify-self:center}
 }
 @media (max-width:640px){
-  html{scroll-padding-top:90px}
-  nav.haut .in{padding:14px var(--marge);gap:10px}
-  nav.haut .logo img{height:30px}
-  .montre{margin:0 0 0 auto;padding:6px 4px;border-radius:16px}
+  html{scroll-padding-top:74px}
+  nav.haut .in{padding:9px var(--marge);gap:10px}
+  nav.haut .logo img{height:26px}
+  .montre{margin:0 0 0 auto;padding:4px 3px;border-radius:14px}
   .m-bloc{padding:0 9px;min-width:0}
   .m-bloc small{font-size:9.5px}
-  .m-bloc b{font-size:17px}.m-temps b{font-size:18px}
+  .m-bloc b{font-size:15px}.m-temps b{font-size:16px}
   .m-bloc i{font-size:11px}
   .nav-droite{gap:6px}
   .store-mini{width:40px;height:40px;border-radius:12px}
   .store-mini svg{width:20px;height:20px}
-  .tour{top:86px;font-size:13px}
-  .depart{padding-top:120px}
+  .tour{top:68px;font-size:13px}
+  .depart{padding-top:100px}
   .sas{padding:14px}
   .allures button{padding:7px 10px;font-size:13px}
   .col-visuel{height:390px}
@@ -509,4 +509,21 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 @media (max-width:640px){
   .pour-vous{font-size:15.5px}
   .tel-km{width:min(240px,72%)}
+}
+
+/* En-tête : un seul bouton « Télécharger » (page avec QR code sur ordinateur, magasin direct sur téléphone) */
+.btn-telecharger{
+  display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border-radius:999px;
+  background:#fff;color:var(--bleu);text-decoration:none;font-weight:800;font-size:17px;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,15,80,.28);transition:transform .2s,box-shadow .2s;
+}
+.btn-telecharger svg{width:21px;height:21px;flex:none}
+.btn-telecharger:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,15,80,.4)}
+@media (max-width:640px){
+  .btn-telecharger{height:36px;padding:0 13px;gap:6px;font-size:13.5px}
+  .btn-telecharger svg{width:17px;height:17px}
+}
+@media (max-width:340px){
+  .btn-telecharger{width:40px;padding:0;justify-content:center}
+  .btn-telecharger span{display:none}
 }
