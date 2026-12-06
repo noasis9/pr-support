@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PR — Vis chaque course plus fort</title>
-<meta name="description" content="PR rassemble les coureurs autour des courses qui les font vibrer : trouve ta prochaine course, rejoins sa communauté, partage tes objectifs et garde la trace de tes résultats. Disponible sur l’App Store.">
-<meta property="og:title" content="PR — Vis chaque course plus fort">
-<meta property="og:description" content="Trouve ta prochaine course, rejoins sa communauté et partage tes résultats.">
+<title>PR — Votre course, en 10 kilomètres</title>
+<meta name="description" content="PR est l’application sociale des coureurs. Devenez course partenaire PR+ : votre événement mis en avant, vos participants réunis avant, pendant et après le départ. Gratuit et gagnant-gagnant.">
+<meta property="og:title" content="PR — Devenez course partenaire PR+">
+<meta property="og:description" content="Parcourez notre site comme un 10 km : de la ligne de départ à l’arrivée, découvrez ce que PR apporte à votre course.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://prapp.fr/img/ecran-decouvrir.jpg">
+<meta property="og:image" content="https://prapp.fr/img/ecran-decouvrir-pr.webp">
 <meta property="og:url" content="https://prapp.fr/">
 <link rel="canonical" href="https://prapp.fr/">
 <meta name="apple-itunes-app" content="app-id=6817038274">
@@ -17,687 +17,362 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-:root{
-  --bleu:#005BFD;
-  --bleu-fonce:#0030B8;
-  --bleu-clair:#E8F0FF;
-  --noir:#0B0B0F;
-  --gris:#5E6068;
-  --fond:#FFFFFF;
-  --carte:#F4F6FA;
-  --trait:rgba(11,11,15,.1);
-  --marge:20px;
-  --max:1120px;
-  --rayon-ecran:14% / 6.4%;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --noir:#F4F4F6;
-    --gris:#A9ABB3;
-    --fond:#1F1F22;
-    --carte:#2B2B2F;
-    --bleu-clair:#1B2B4D;
-    --trait:rgba(255,255,255,.12);
-  }
-}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{
-  font-family:'Alexandria',system-ui,-apple-system,sans-serif;
-  background:var(--fond);color:var(--noir);
-  line-height:1.55;-webkit-font-smoothing:antialiased;
-}
-main{overflow-x:clip}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--marge)}
-
-/* Un écran d’app, tel quel : coins arrondis et ombre, rien d’autre */
-.ecran{
-  display:block;width:100%;height:auto;aspect-ratio:640/1391;
-  border-radius:var(--rayon-ecran);
-  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 24px 50px rgba(0,25,100,.28);
-  background:#fff;
-}
-
-/* Apparition au défilement */
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.vu{opacity:1;transform:none}
-
-/* ── Barre du haut ── */
-nav.haut{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  transition:background .3s,box-shadow .3s,backdrop-filter .3s;
-}
-nav.haut .in{
-  max-width:var(--max);margin:0 auto;padding:14px var(--marge);
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-}
-nav.haut img{height:32px;width:auto}
-nav.haut ul{list-style:none;display:flex;gap:6px;padding:0}
-nav.haut ul a{
-  display:block;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;
-  color:rgba(255,255,255,.9);text-decoration:none;transition:background .2s;
-}
-nav.haut ul a:hover{background:rgba(255,255,255,.18)}
-nav.haut .telecharger{
-  font-size:14px;font-weight:700;text-decoration:none;color:var(--bleu-fonce);
-  background:#fff;padding:9px 18px;border-radius:999px;
-  transition:transform .2s;
-}
-nav.haut .telecharger:hover{transform:scale(1.05)}
-nav.haut.fond{
-  background:rgba(0,48,184,.82);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 6px 24px rgba(0,20,90,.2);
-}
-
-/* ── Héros ── */
-.hero{
-  position:relative;overflow:hidden;color:#fff;
-  background:
-    radial-gradient(900px 500px at 85% 15%,rgba(120,170,255,.55),transparent 60%),
-    linear-gradient(160deg,#4C8DFF 0%,#005BFD 45%,#0030B8 100%);
-  padding:128px 0 96px;
-}
-.hero .piste{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
-.hero .piste path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:3 14;stroke-linecap:round;animation:defile 40s linear infinite}
-@keyframes defile{to{stroke-dashoffset:-1000}}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
-.mot{
-  display:inline-block;color:#fff;position:relative;
-  transition:opacity .35s ease,transform .35s ease;
-  text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:5px;text-underline-offset:8px;
-}
-.mot.sort{opacity:0;transform:translateY(-14px)}
-.mot.entre{opacity:0;transform:translateY(14px);transition:none}
-.hero p.sous{margin-top:22px;font-size:clamp(16px,2vw,19px);max-width:490px;color:rgba(255,255,255,.9)}
-
-.puces{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
-.puce{
-  font:inherit;font-weight:700;font-size:15px;cursor:pointer;
-  padding:11px 20px;border-radius:999px;border:2px solid #fff;
-  background:#fff;color:var(--bleu-fonce);
-  box-shadow:0 8px 20px rgba(0,20,90,.22);
-  transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s;
-}
-.puce:nth-child(even){background:transparent;color:#fff;box-shadow:none}
-.puce:nth-child(1){--r:-3deg}.puce:nth-child(2){--r:2deg}.puce:nth-child(3){--r:-2deg}
-.puce:nth-child(4){--r:3deg}.puce:nth-child(5){--r:-1.5deg}
-.puce{transform:rotate(var(--r,0deg))}
-.puce:hover{transform:rotate(0deg) scale(1.1) translateY(-2px)}
-@media (prefers-reduced-motion:no-preference){
-  .puce{animation:saute 5s ease-in-out infinite}
-  .puce:nth-child(2){animation-delay:-1s}.puce:nth-child(3){animation-delay:-2s}
-  .puce:nth-child(4){animation-delay:-3s}.puce:nth-child(5){animation-delay:-4s}
-  @keyframes saute{50%{translate:0 -6px}}
-}
-
-.boutons-store{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
-.store{
-  position:relative;display:inline-flex;align-items:center;gap:12px;
-  background:#0B0B0F;color:#fff;text-decoration:none;
-  padding:11px 22px 11px 18px;border-radius:16px;
-  border:1px solid rgba(255,255,255,.25);
-  transition:transform .2s,box-shadow .2s;
-}
-.store:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,15,80,.4)}
-.store svg{width:26px;height:26px;flex:none}
-.store small{display:block;font-size:11px;font-weight:500;opacity:.85;line-height:1.1}
-.store b{display:block;font-size:18px;font-weight:700;line-height:1.2}
-.store.bientot{opacity:.8;cursor:default}
-.store.bientot:hover{transform:none;box-shadow:none}
-.store .tag{
-  position:absolute;top:-9px;right:-6px;background:#FFC83D;color:#0B0B0F;
-  font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
-  transform:rotate(4deg);
-}
-
-.telephones{position:relative;height:600px;width:100%;max-width:470px;justify-self:center}
-.tel{position:absolute;will-change:transform}
-.tel img{
-  animation:none;
-}
-@media (prefers-reduced-motion:no-preference){
-  .tel img{animation:flotte 7s ease-in-out infinite}
-  .tel.t3 img{animation-duration:8.5s;animation-direction:reverse}
-  .tel.t1 img{animation-duration:9s}
-  @keyframes flotte{50%{translate:0 -12px}}
-}
-.tel.t1{width:200px;left:0;top:70px;transform:translateY(calc(var(--py,0)*-.06px)) rotate(-7deg)}
-.tel.t2{width:240px;left:50%;margin-left:-120px;top:0;z-index:2;transform:translateY(calc(var(--py,0)*-.14px))}
-.tel.t3{width:200px;right:0;top:90px;transform:translateY(calc(var(--py,0)*-.1px)) rotate(7deg)}
-
-/* ── Bandeau défilant ── */
-.defile{overflow:hidden;background:var(--fond);border-bottom:1px solid var(--trait);padding:18px 0}
-.defile .piste-noms{display:flex;gap:44px;width:max-content;animation:marquee 46s linear infinite}
-.defile:hover .piste-noms{animation-play-state:paused}
-.defile span{white-space:nowrap;font-weight:700;font-size:17px;color:var(--gris);display:flex;align-items:center;gap:44px}
-.defile span::after{content:"✦";color:var(--bleu);font-size:14px}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-/* ── Sections ── */
-section{padding:92px 0}
-.sur-titre{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu);margin-bottom:14px}
-@media (prefers-color-scheme:dark){.sur-titre{color:#4C8DFF}}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.015em;max-width:720px}
-.intro{margin-top:16px;color:var(--gris);font-size:17px;max-width:620px}
-
-/* ── Le parcours : écran collé + étapes ── */
-.parcours{background:var(--carte);padding-bottom:40px}
-.histoire{position:relative;margin-top:40px;display:grid;grid-template-columns:1fr minmax(280px,380px);gap:60px}
-.rail{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--trait)}
-.rail i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p,0)*100%);background:var(--bleu);border-radius:4px}
-.etapes{position:relative;padding-left:48px}
-.etape{
-  position:relative;min-height:80vh;display:flex;flex-direction:column;justify-content:center;
-  opacity:.35;transition:opacity .5s;
-}
-.etape.on{opacity:1}
-.etape::before{
-  content:"";position:absolute;left:-48px;top:50%;width:20px;height:20px;margin:-10px 0 0 -8px;
-  border-radius:50%;background:var(--fond);border:4px solid var(--trait);
-  transition:background .4s,border-color .4s,transform .4s;
-}
-.etape.on::before,.etape.fait::before{background:var(--bleu);border-color:var(--bleu)}
-.etape.on::before{transform:scale(1.35)}
-.etape .km{font-size:13px;font-weight:700;color:var(--bleu);letter-spacing:.06em;margin-bottom:10px}
-@media (prefers-color-scheme:dark){.etape .km{color:#4C8DFF}}
-.etape h3{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.01em}
-.etape p{margin-top:14px;color:var(--gris);font-size:17px;max-width:460px}
-.etape .step-img{display:none}
-.colle{position:relative}
-.colle .cadre{position:sticky;top:calc(50vh - min(40vh,320px));height:min(80vh,640px);aspect-ratio:640/1391;margin:0 auto}
-.colle .cadre .ecran{position:absolute;inset:0;height:100%;opacity:0;transform:scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.colle .cadre .ecran.on{opacity:1;transform:none}
-.bulle-live{
-  position:absolute;right:-22px;top:16%;z-index:3;
-  background:var(--fond);color:var(--noir);font-weight:700;font-size:14px;
-  padding:11px 16px;border-radius:16px;box-shadow:0 14px 34px rgba(0,25,100,.25);
-  transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);
-  white-space:nowrap;
-}
-.bulle-live.change{opacity:0;transform:translateY(10px) scale(.9)}
-
-/* ── Trois temps ── */
-.trois{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.trois .carte{background:var(--carte);border-radius:24px;padding:28px 26px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
-.trois .carte:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(0,30,120,.14)}
-.trois .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--bleu);color:#fff;font-weight:700;margin-bottom:16px}
-.trois h3{font-size:20px;font-weight:700;margin-bottom:8px}
-.trois p{color:var(--gris);font-size:15px}
-
-/* ── Démo Découvrir ── */
-.demo-grille{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.appli{background:var(--carte);border-radius:30px;padding:22px;box-shadow:0 30px 60px rgba(0,30,120,.14)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.pills button{
-  font:inherit;font-weight:600;font-size:14px;cursor:pointer;
-  padding:9px 18px;border-radius:999px;border:1.5px solid var(--trait);
-  background:var(--fond);color:var(--noir);transition:all .25s cubic-bezier(.3,1.5,.5,1);
-}
-.pills button:hover{transform:translateY(-2px)}
-.pills button.on{background:var(--bleu);border-color:var(--bleu);color:#fff;transform:scale(1.06)}
-.compte{font-size:14px;font-weight:600;color:var(--bleu);margin:2px 0 12px}
-@media (prefers-color-scheme:dark){.compte{color:#4C8DFF}}
-.liste{display:grid;gap:12px}
-.course{
-  display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;
-  background:var(--fond);border-radius:18px;overflow:hidden;
-  box-shadow:0 2px 10px rgba(0,0,0,.07);
-  max-height:130px;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),max-height .45s,margin .45s;
-}
-.course.cache{opacity:0;transform:scale(.92) translateY(10px);max-height:0;margin-bottom:-12px;pointer-events:none}
-.course img{width:92px;height:100%;min-height:98px;object-fit:cover}
-.course .txt{padding:12px 14px 12px 0}
-.course h4{font-size:15px;font-weight:700;line-height:1.25}
-.course .qd{font-size:12.5px;color:var(--gris);margin-top:2px}
-.course .dist{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.course .dist b{font-size:12px;font-weight:700;color:var(--bleu);background:var(--bleu-clair);padding:3px 10px;border-radius:999px;transition:background .3s,color .3s}
-@media (prefers-color-scheme:dark){.course .dist b{color:#7DAAFF}}
-.course .dist b.sel{background:var(--bleu);color:#fff}
-.petit{margin-top:14px;font-size:13px;color:var(--gris);text-align:center}
-
-/* ── Fonctionnalités ── */
-.fonctions{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fonction{border:1.5px solid var(--trait);border-radius:24px;padding:26px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),border-color .3s,box-shadow .35s}
-.fonction:hover{transform:translateY(-6px);border-color:var(--bleu);box-shadow:0 18px 36px rgba(0,60,200,.14)}
-.fonction .icone{width:46px;height:46px;border-radius:14px;background:var(--bleu-clair);display:grid;place-items:center;font-size:22px;margin-bottom:16px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
-.fonction:hover .icone{transform:rotate(-10deg) scale(1.15)}
-.fonction h3{font-size:17px;font-weight:700;margin-bottom:6px}
-.fonction p{color:var(--gris);font-size:15px}
-
-/* ── Chiffres ── */
-.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.chiffre{background:var(--bleu);color:#fff;border-radius:24px;padding:30px 24px;position:relative;overflow:hidden}
-.chiffre::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.1)}
-.chiffre b{display:block;font-size:clamp(36px,4.6vw,54px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.chiffre span{display:block;margin-top:10px;font-size:15px;opacity:.92}
-
-/* ── FAQ ── */
-.faq{margin-top:40px;max-width:780px;display:grid;gap:10px}
-.faq details{border:1.5px solid var(--trait);border-radius:20px;padding:0 22px;transition:border-color .25s,background .25s}
-.faq details[open]{border-color:var(--bleu);background:var(--carte)}
-.faq summary{
-  list-style:none;cursor:pointer;padding:19px 0;font-weight:700;font-size:16.5px;
-  display:flex;justify-content:space-between;gap:16px;align-items:center;
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{
-  content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--bleu-clair);color:var(--bleu);
-  display:grid;place-items:center;font-size:20px;font-weight:700;transition:transform .3s,background .3s,color .3s;
-}
-.faq details[open] summary::after{transform:rotate(45deg);background:var(--bleu);color:#fff}
-.faq .rep{padding:0 0 20px;color:var(--gris);font-size:15.5px;animation:ouvre .35s ease}
-@keyframes ouvre{from{opacity:0;transform:translateY(-6px)}}
-.faq .rep a{color:var(--bleu);font-weight:600}
-
-/* ── Appel final ── */
-.final{text-align:center;color:#fff;position:relative;overflow:hidden;background:linear-gradient(160deg,#4C8DFF 0%,#005BFD 50%,#0030B8 100%)}
-.final h2{margin:0 auto}
-.final p{margin:16px auto 0;max-width:520px;color:rgba(255,255,255,.9);font-size:17px}
-.final .boutons-store{justify-content:center}
-.final img.logo{height:60px;margin:0 auto 24px;width:auto}
-
-footer{padding:36px 0 48px;color:var(--gris);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-
-/* ── Tablette / mobile ── */
-@media (max-width:960px){
-  nav.haut ul{display:none}
-  .hero{padding:104px 0 64px}
-  .hero .wrap{grid-template-columns:1fr;gap:34px}
-  .telephones{height:470px;max-width:360px}
-  .tel.t1,.tel.t3{width:150px}
-  .tel.t2{width:180px;margin-left:-90px}
-  .hero .piste{display:none}
-  section{padding:64px 0}
-  .histoire{grid-template-columns:1fr;gap:0}
-  .colle{display:none}
-  .etape{min-height:0;padding:34px 0 40px;opacity:1}
-  .etape .step-img{display:block;width:min(240px,60%);margin-top:24px}
-  .etape.on::before,.etape::before{top:38px}
-  .demo-grille{grid-template-columns:1fr;gap:34px}
-  .trois,.fonctions{grid-template-columns:1fr}
-  .chiffres{grid-template-columns:1fr 1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .defile .piste-noms,.hero .piste path{animation:none}
-}
-</style>
+<link rel="stylesheet" href="vitrine.css?v=20261205c">
+<link rel="stylesheet" href="course.css?v=20261205c">
 </head>
 <body>
 
+<!-- ═════ BARRE DU HAUT = MONTRE GPS ═════ -->
 <nav class="haut" id="haut">
   <div class="in">
-    <a href="#top" aria-label="PR"><img src="img/logo-pr-blanc.png" alt="PR"></a>
-    <ul>
-      <li><a href="#parcours">Le parcours</a></li>
-      <li><a href="#decouvrir">Découvrir</a></li>
-      <li><a href="#fonctions">Fonctions</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <a class="telecharger" href="telecharger?s=site-menu" target="_blank" rel="noopener">Télécharger</a>
-  </div>
-</nav>
-
-<main id="top">
-  <!-- ═════ HÉROS ═════ -->
-  <div class="hero">
-    <svg class="piste" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-50 560 C 200 620, 300 380, 560 420 S 900 640, 1250 260"/>
-      <path d="M-50 610 C 220 680, 330 440, 580 480 S 920 700, 1250 320"/>
-    </svg>
-    <div class="wrap">
-      <div>
-        <h1>Vis chaque course plus <span class="mot" id="mot">fort</span>.</h1>
-        <p class="sous">PR rassemble les coureurs autour des courses qui les font vibrer. Trouve ton prochain défi, rejoins sa communauté et garde la trace de tous tes résultats.</p>
-        <div class="puces" aria-label="Aller à une étape">
-          <button class="puce" data-etape="0">Découvre</button>
-          <button class="puce" data-etape="1">Déclare</button>
-          <button class="puce" data-etape="2">Partage</button>
-          <button class="puce" data-etape="4">Célèbre</button>
-          <button class="puce" data-etape="5">Progresse</button>
-        </div>
-        <div class="boutons-store">
-          <a class="store" href="telecharger?s=site-haut&os=ios" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-            <span><small>Télécharger sur</small><b>App Store</b></span>
-          </a>
-          <a class="store" href="telecharger?s=site-haut&os=android" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00E0FF" d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.100V3.300c0-.5.2-.9.6-1.100z"/><path fill="#FFD400" d="m17 8.400-3.600 3.600L17 15.600l4-2.300c.8-.5.8-1.700 0-2.200z"/><path fill="#FF3A44" d="M13.400 12 3.600 21.800c.4.200.9.200 1.400-.1L17 15.600z"/><path fill="#00F076" d="M17 8.400 5 2.300c-.5-.3-1-.3-1.400-.1z"/></svg>
-            <span><small>Disponible sur</small><b>Google Play</b></span></a>
-        </div>
-      </div>
-      <div class="telephones" id="telephones" aria-hidden="true">
-        <div class="tel t1"><img class="ecran" src="img/ecran-accueil.jpg" alt=""></div>
-        <div class="tel t3"><img class="ecran" src="img/ecran-profil.jpg" alt=""></div>
-        <div class="tel t2"><img class="ecran" src="img/ecran-decouvrir.jpg" alt=""></div>
-      </div>
+    <a class="logo" href="#km0" aria-label="PR, retour au départ"><img src="img/logo-pr-blanc.png" alt="PR"></a>
+    <div class="montre" id="montre" aria-label="Votre course sur ce site">
+      <div class="m-bloc m-temps"><small>Temps</small><b id="mTemps">0:00</b></div>
+      <div class="m-bloc"><small>Distance</small><b><span id="mDist">0,00</span><i> km</i></b></div>
+      <div class="m-bloc m-allure"><small>Allure</small><b><span id="mAllure">4:30</span><i> /km</i></b></div>
+      <div class="m-bloc m-coeur"><small>Cardio</small><b><span class="coeur" aria-hidden="true">♥</span><span id="mBpm">98</span></b></div>
+    </div>
+    <div class="nav-droite">
+      <a class="store-mini" href="telecharger?s=site-haut&os=ios" target="_blank" rel="noopener" aria-label="Télécharger sur l’App Store">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+        <span><small>Télécharger sur</small><b>App Store</b></span>
+      </a>
+      <a class="store-mini" href="telecharger?s=site-haut&os=android" target="_blank" rel="noopener" aria-label="Disponible sur Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00E0FF" d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FFD400" d="m17 8.4-3.6 3.6L17 15.6l4-2.3c.8-.5.8-1.7 0-2.2z"/><path fill="#FF3A44" d="M13.4 12 3.6 21.8c.4.2.9.2 1.4-.1L17 15.6z"/><path fill="#00F076" d="M17 8.4 5 2.3c-.5-.3-1-.3-1.4-.1z"/></svg>
+        <span><small>Disponible sur</small><b>Google Play</b></span>
+      </a>
+      <a class="contact" href="mailto:contact@prapp.fr">Nous écrire</a>
     </div>
   </div>
+  <div class="progression" aria-hidden="true"><i id="barreProg"></i></div>
+</nav>
 
-  <!-- ═════ BANDEAU DE COURSES ═════ -->
-  <div class="defile" aria-hidden="true">
-    <div class="piste-noms" id="noms"></div>
+<!-- Piste latérale : la progression du coureur -->
+<aside class="piste" id="piste" aria-label="Votre progression sur 10 km">
+  <div class="rail"><i class="rempli" id="pisteRempli"></i></div>
+  <div class="bornes" id="bornes"></div>
+  <div class="coureur" id="coureur" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
   </div>
+</aside>
 
-  <!-- ═════ LE PARCOURS (écran collé) ═════ -->
-  <section class="parcours" id="parcours">
+<!-- Notification « tour » de la montre -->
+<div class="tour" id="tour" role="status" aria-live="polite"></div>
+<canvas class="confettis" id="confettis" aria-hidden="true"></canvas>
+
+<main id="top">
+
+  <!-- ═════════════ KM 0 · LE DÉPART ═════════════ -->
+  <header class="depart" id="km0" data-km="0">
+    <div class="paillettes" data-n="26" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="sur-titre rv">Le parcours</p>
-      <h2 class="rv">De la ligne de départ à la ligne d’arrivée.</h2>
-      <p class="intro rv">Fais défiler : voici ce que PR t’apporte, étape par étape.</p>
+      <div class="col-texte">
+        <p class="etiquette rv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0z"/></svg>Pour les organisateurs de courses</p>
+        <h1 class="rv" style="--d:.05s">Faites vivre votre course <span class="dore">bien au‑delà du jour J.</span></h1>
+        <p class="sous rv" style="--d:.12s">Sur PR, les coureurs trouvent leurs courses, se retrouvent entre participants et publient leurs résultats. Avec le partenariat <b>PR+</b>, gratuit, votre course passe en tête et vos inscrits s’y retrouvent. Ce site se parcourt comme un 10 km : entrez le nom de votre course et prenez le départ.</p>
 
-      <div class="histoire" id="histoire">
-        <div class="rail" aria-hidden="true"><i id="rail"></i></div>
-        <div class="etapes">
-          <article class="etape" data-ecran="decouvrir" data-bulle="🔥 52 participants PR">
-            <p class="km">KM 1 · TROUVE</p>
-            <h3>Trouve ta prochaine course.</h3>
-            <p>Route ou trail, du 5K au 42K : explore les événements, filtre par distance, date ou lieu, et vois qui y court déjà.</p>
-            <img class="ecran step-img" src="img/ecran-decouvrir.jpg" alt="Découvrir : la liste des courses" loading="lazy">
-          </article>
-          <article class="etape" data-ecran="declaration" data-bulle="🎯 Objectif 45:00">
-            <p class="km">KM 2 · DÉCLARE</p>
-            <h3>Déclare ta participation et ton objectif.</h3>
-            <p>Un « Je participe », un chrono visé, et ta course entre dans ton calendrier. Tu peux ajuster ton objectif jusqu’au jour J.</p>
-            <img class="ecran step-img" src="img/ecran-declaration.jpg" alt="Modifier ma déclaration" loading="lazy">
-          </article>
-          <article class="etape" data-ecran="invitation" data-bulle="💌 Invitation à participer">
-            <p class="km">KM 3 · PARTAGE</p>
-            <h3>Invite tes amis sur la ligne de départ.</h3>
-            <p>Envoie une invitation en un geste, discute en privé ou en groupe, et trouve les amis qui courent la même course que toi.</p>
-            <img class="ecran step-img" src="img/ecran-invitation.jpg" alt="Une invitation dans la messagerie" loading="lazy">
-          </article>
-          <article class="etape" data-ecran="communaute" data-bulle="💬 Une communauté par course">
-            <p class="km">KM 4 · COMMUNAUTÉ</p>
-            <h3>Une communauté pour chaque course.</h3>
-            <p>Entraînements, conseils, covoiturage : ouvre un sujet ou réponds aux autres participants avant le grand jour.</p>
-            <img class="ecran step-img" src="img/ecran-communaute.jpg" alt="Les sujets de la communauté" loading="lazy">
-          </article>
-          <article class="etape" data-ecran="resultat" data-bulle="🏅 47:15 · Nouveau résultat">
-            <p class="km">KM 5 · CÉLÈBRE</p>
-            <h3>Célèbre et partage chaque arrivée.</h3>
-            <p>Ajoute ton chrono, publie ta carte de résultat et laisse tes amis te féliciter. Chaque arrivée mérite sa place.</p>
-            <img class="ecran step-img" src="img/ecran-resultat.jpg" alt="Un nouveau résultat publié" loading="lazy">
-          </article>
-          <article class="etape" data-ecran="profil" data-bulle="🏆 Wall of PR">
-            <p class="km">KM 6 · PROGRESSE</p>
-            <h3>Tes records, ton histoire.</h3>
-            <p>Épingle tes meilleurs temps sur ton Wall of PR, retrouve tous tes résultats au même endroit et compare-toi à la communauté.</p>
-            <img class="ecran step-img" src="img/ecran-profil.jpg" alt="Le profil et le Wall of PR" loading="lazy">
-          </article>
+        <div class="sas rv" style="--d:.2s">
+          <label class="champ-nom">
+            <span>Le nom de votre course</span>
+            <input id="nomCourse" type="text" maxlength="40" placeholder="Ex. : 10 km de ma ville" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="allures" role="radiogroup" aria-label="Votre allure">
+            <span class="lib">Votre allure</span>
+            <button type="button" role="radio" data-allure="210" aria-checked="false">🚀 Élite <small>3:30</small></button>
+            <button type="button" role="radio" data-allure="270" aria-checked="true">🏃 Régulier <small>4:30</small></button>
+            <button type="button" role="radio" data-allure="360" aria-checked="false">😎 Plaisir <small>6:00</small></button>
+          </div>
+          <button type="button" class="pistolet" id="pistolet">
+            <span class="feux" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="pistoletTexte">Prendre le départ</span>
+          </button>
         </div>
-        <div class="colle" aria-hidden="true">
-          <div class="cadre" id="cadre">
-            <img class="ecran on" data-k="decouvrir" src="img/ecran-decouvrir.jpg" alt="">
-            <img class="ecran" data-k="declaration" src="img/ecran-declaration.jpg" alt="">
-            <img class="ecran" data-k="invitation" src="img/ecran-invitation.jpg" alt="">
-            <img class="ecran" data-k="communaute" src="img/ecran-communaute.jpg" alt="">
-            <img class="ecran" data-k="resultat" src="img/ecran-resultat.jpg" alt="">
-            <img class="ecran" data-k="profil" src="img/ecran-profil.jpg" alt="">
-            <div class="bulle-live" id="bulle">🔥 52 participants PR</div>
+      </div>
+
+      <div class="col-visuel rv" style="--d:.15s">
+        <div class="tel-depart t-gauche"><div class="iphone"><div class="ecran"><img src="img/ecran-decouvrir-pr.webp" alt="L’onglet Découvrir de PR : le 10 km des Champs-Élysées en tête, avec la pastille PR+"></div></div></div>
+        <div class="tel-depart t-droite"><div class="iphone"><div class="ecran"><img src="img/ecran-page-course.webp" alt="La page du 10 km des Champs-Élysées dans PR, avec le bouton « Déclarer ma participation »"></div></div></div>
+        <div class="puce-flottante p-or or">🏆 Partenaire du 10 km des Champs-Élysées</div>
+      </div>
+    </div>
+    <a class="fleche-bas" href="#km1" aria-label="Aller au kilomètre 1"><span>Défilez pour courir</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+  </header>
+
+  <!-- ═════════════ KM 1 · ILS TROUVENT LEUR COURSE ═════════════ -->
+  <section class="km" id="km1" data-km="1">
+    <div class="wrap grille-2">
+      <div>
+        <div class="borne rv"><small>KM</small>1</div>
+        <p class="sur-titre rv"><span>Le réseau social des coureurs</span>Avant l’inscription</p>
+        <h2 class="rv">Ils trouvent leur prochaine course.</h2>
+        <p class="intro rv">PR est le réseau social des coureurs. Dans l’onglet Découvrir, plus de 600 courses en France, à filtrer par distance, date et lieu, avec le nombre de coureurs PR déjà inscrits. En PR+, <b class="nom-course">votre course</b> apparaît en haut de la liste avec la pastille « Course partenaire ».</p>
+        <div class="interrupteur rv">
+          <button type="button" id="interPR" role="switch" aria-checked="false" aria-label="Activer PR+"><i></i></button>
+          <span>Activer PR+ pour <b class="nom-course">votre course</b></span>
+        </div>
+        <ul class="coches rv">
+          <li>Une page complète : distances, date, horaires, lieu</li>
+          <li>Un renvoi direct vers votre inscription officielle</li>
+          <li>Le nombre de coureurs PR inscrits, visible de tous</li>
+        </ul>
+        <p class="pour-vous rv"><b>Pour vous</b>Les coureurs qui cherchent une course voient la vôtre en premier.</p>
+      </div>
+      <div class="visuel-centre rv" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="iphone faux-ecran">
+          <div class="ecran">
+            <div class="fe-tete">
+              <div class="fe-titre">Découvrir</div>
+              <div class="fe-recherche">Rechercher une course</div>
+              <div class="fe-filtres"><span class="on">Tout</span><span>5K</span><span>10K</span><span>21K</span><span>42K</span></div>
+            </div>
+            <div class="fe-liste" id="feListe"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═════ DÉMO DÉCOUVRIR ═════ -->
-  <section id="decouvrir">
-    <div class="wrap demo-grille">
+  <!-- ═════════════ KM 2 · ILS ANNONCENT LEUR PARTICIPATION ═════════════ -->
+  <section class="km gris" id="km2" data-km="2">
+    <div class="wrap grille-2">
       <div>
-        <p class="sur-titre rv">Essaie</p>
-        <h2 class="rv">Choisis ta distance, PR trie le reste.</h2>
-        <p class="intro rv">Un petit aperçu de l’onglet Découvrir : touche une distance et regarde la liste se mettre à jour. Dans l’app, le catalogue compte 100 événements.</p>
+        <div class="borne rv"><small>KM</small>2</div>
+        <p class="sur-titre rv"><span>Le réseau social des coureurs</span>Après l’inscription</p>
+        <h2 class="rv">Ils annoncent leur participation.</h2>
+        <p class="intro rv">Le coureur ajoute votre course à son profil avec son objectif de temps. Son dossard apparaît dans le fil de ses amis, avec le compte à rebours jusqu’au départ.</p>
+        <p class="pour-vous rv"><b>Pour vous</b>Chaque inscrit fait connaître votre course à tout son entourage.</p>
       </div>
-      <div class="appli rv" style="--d:.1s">
-        <div class="pills" id="pills" role="tablist" aria-label="Distance">
-          <button class="on" data-d="0">Tout</button>
-          <button data-d="5">5K</button>
-          <button data-d="10">10K</button>
-          <button data-d="21">21K</button>
-          <button data-d="42">42K</button>
+      <div class="visuel-centre rv" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="iphone tel-km"><div class="ecran"><img src="img/ecran-ma-course.webp" alt="Ma course à venir : le dossard, le départ et les autres participants" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ KM 3 · ILS SE RETROUVENT ═════════════ -->
+  <section class="km" id="km3" data-km="3">
+    <div class="wrap grille-2">
+      <div>
+        <div class="borne rv"><small>KM</small>3</div>
+        <p class="sur-titre rv"><span>Le réseau social des coureurs</span>Avant le jour J</p>
+        <h2 class="rv">Ils se retrouvent entre participants.</h2>
+        <p class="intro rv">Liste des inscrits, espace d’échange propre à la course, et surtout les coureurs qui visent le même chrono : des partenaires pour s’entraîner, des lièvres pour le jour J.</p>
+        <div class="choix-chrono rv">
+          <div class="cc-tete"><label for="objectif">Votre objectif sur 10 km</label><output id="objectifVal">50:00</output></div>
+          <input type="range" id="objectif" min="1800" max="4500" step="30" value="3000">
+          <div class="legende"><span>30:00</span><span>1:15:00</span></div>
         </div>
-        <p class="compte" id="compte">5 événements trouvés</p>
-        <div class="liste" id="liste"></div>
+        <p class="pour-vous rv"><b>Pour vous</b>Des participants impliqués des semaines avant le départ, qui embarquent leurs amis.</p>
+      </div>
+      <div class="allure-demo rv" style="--d:.1s">
+        <div class="ad-tete"><b>👟 Coureurs à ton allure</b><span class="ad-tag">Exemple</span></div>
+        <div class="ad-peloton" id="adPeloton" aria-hidden="true"><span class="ad-fenetre" id="adFenetre"></span></div>
+        <div class="ad-axe" aria-hidden="true"><span>Plus rapides</span><span>Plus lents</span></div>
+        <ul class="ad-liste" id="adListe"></ul>
       </div>
     </div>
   </section>
 
-  <!-- ═════ TROIS TEMPS ═════ -->
-  <section style="padding-top:0" id="trois">
+  <!-- ═════════════ KM 4 · ILS PUBLIENT LEUR RÉSULTAT ═════════════ -->
+  <section class="km gris" id="km4" data-km="4">
     <div class="wrap">
-      <p class="sur-titre rv">Une course, trois temps</p>
-      <h2 class="rv">Avant, pendant et après la ligne d’arrivée.</h2>
-      <div class="trois">
-        <div class="carte rv">
-          <div class="num">1</div>
-          <h3>Avant</h3>
-          <p>Trouve ta course, déclare ta participation et affiche ton objectif. Retrouve ceux qui courent le même jour que toi.</p>
+      <div class="borne rv"><small>KM</small>4</div>
+      <p class="sur-titre rv"><span>Le réseau social des coureurs</span>Après l’arrivée</p>
+      <h2 class="rv">Ils publient leur résultat.</h2>
+      <p class="intro rv">Chrono, objectif atteint, photo : le résultat rejoint leur Mur des dossards, sur leur profil, visible par tous leurs amis pendant des années. Touchez un dossard pour le retourner.</p>
+      <p class="pour-vous rv"><b>Pour vous</b>Votre course reste sur leur profil et donne envie aux autres de s’inscrire l’an prochain.</p>
+      <div class="mur" id="mur"></div>
+    </div>
+  </section>
+
+  <!-- ═════════════ KM 5 · MI-PARCOURS : LES LIGUES ═════════════ -->
+  <section class="km bleu ravito" id="km5" data-km="5">
+    <div class="paillettes" data-n="22" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="bandeau-mi rv" aria-hidden="true"><span>Mi-parcours</span><i></i><span>Les ligues</span></div>
+      <div class="grille-2">
+        <div>
+          <div class="borne blanche rv"><small>KM</small>5</div>
+          <h2 class="rv">Plus vos inscrits sont sur PR, plus votre course grimpe.</h2>
+          <p class="intro rv">Chaque course a sa ligue, de Bronze à Élite, selon le nombre de participants inscrits sur PR. À chaque palier, tous vos participants reçoivent une notification : ils en parlent autour d’eux, et votre course gagne en visibilité.</p>
+          <p class="passage rv"><span>Passage au 5<sup>e</sup> km en</span><b id="passage5">22:30</b></p>
+          <div class="echelle rv" id="echelle"></div>
         </div>
-        <div class="carte rv" style="--d:.1s">
-          <div class="num">2</div>
-          <h3>Pendant</h3>
-          <p>Compte les jours, échange avec la communauté de l’événement et partage l’excitation d’une veille de départ.</p>
+        <div class="demo-ligue rv" style="--d:.1s" aria-label="Simulateur des ligues">
+          <p class="dl-nom nom-course">Votre course</p>
+          <div class="tete">
+            <div class="nb"><span class="feu">🔥</span><b id="nbLigue">34</b><span>participants</span></div>
+            <span class="badge-ligue" id="badgeLigue">🏆 Ligue Or</span>
+          </div>
+          <div class="barre"><div class="fond"><i id="barreLigue"></i></div><small id="compteurLigue">34 / 100</small></div>
+          <p class="encore" id="encoreLigue">Encore 66 inscrits pour la ligue Platine</p>
+          <input type="range" id="curseurLigue" min="0" max="600" value="34" aria-label="Nombre de participants sur PR">
+          <div class="legende"><span>0</span><span>Faites glisser</span><span>600</span></div>
+          <div class="gobelets" id="gobelets">
+            <span>Simulez :</span>
+            <button type="button" data-plus="1">👟 Un coureur invite un ami <b>+1</b></button>
+            <button type="button" data-plus="10">👥 Un club s’inscrit <b>+10</b></button>
+            <button type="button" data-plus="50">📩 Votre mail aux inscrits <b>+50</b></button>
+          </div>
         </div>
-        <div class="carte rv" style="--d:.2s">
-          <div class="num">3</div>
-          <h3>Après</h3>
-          <p>Ajoute ton chrono, célèbre ton arrivée et garde chaque course dans ton historique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════ KM 6 · LE PARTENAIRE ═════════════ -->
+  <section class="km" id="km6" data-km="6">
+    <div class="wrap">
+      <div class="borne rv"><small>KM</small>6</div>
+      <h2 class="rv">Ils ont déjà pris le départ avec nous.</h2>
+      <div class="partenaire rv" id="cartePartenaire">
+        <div class="photo">
+          <img src="img/photo-champs-elysees.webp" alt="Le départ du 10 km des Champs-Élysées, devant l’Arc de Triomphe" loading="lazy">
+          <div class="duo">
+            <div class="tuile pr"><img src="img/icone-app.webp" alt="PR"></div>
+            <b>×</b>
+            <div class="tuile dk"><img src="img/logo-10k-champs.png" alt="10 km des Champs-Élysées FULFIL"></div>
+          </div>
+        </div>
+        <div class="contenu">
+          <div class="paillettes" data-n="6" style="bottom:auto;height:90px" aria-hidden="true"></div>
+          <span class="badge-or">★ Premier partenaire PR+</span>
+          <h3>10 km des Champs-Élysées FULFIL</h3>
+          <p>L’une des courses les plus emblématiques de Paris a choisi PR pour prolonger l’expérience de ses coureurs, de l’inscription jusqu’à la ligne d’arrivée.</p>
+          <div class="mis">
+            <div><span>✨</span>Pastille PR+ et mise en avant dans Découvrir</div>
+            <div><span>📩</span>Lien PR dans la confirmation d’inscription</div>
+            <div><span>📱</span>Visuels dédiés pour les mails et les réseaux</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═════ FONCTIONS ═════ -->
-  <section style="padding-top:0" id="fonctions">
-    <div class="wrap">
-      <p class="sur-titre rv">Ce que tu peux faire</p>
-      <h2 class="rv">Tout ce qu’il faut pour vivre tes courses à fond.</h2>
-      <div class="fonctions">
-        <div class="fonction rv"><div class="icone">🔎</div><h3>Trouve ta prochaine course</h3><p>Route ou trail, du 5K au 42K : filtre par distance, date ou lieu, même autour d’une ville.</p></div>
-        <div class="fonction rv" style="--d:.08s"><div class="icone">🔥</div><h3>Rejoins la communauté</h3><p>Retrouve les participants de ta course et prépare le jour J avec eux.</p></div>
-        <div class="fonction rv" style="--d:.16s"><div class="icone">👟</div><h3>Trouve ton allure</h3><p>PR te montre les coureurs qui visent le même objectif que toi, pour courir ensemble.</p></div>
-        <div class="fonction rv"><div class="icone">💬</div><h3>Reste en contact</h3><p>Suis le fil de tes amis, encourage-les, invite-les et discute en privé ou en groupe.</p></div>
-        <div class="fonction rv" style="--d:.08s"><div class="icone">🏅</div><h3>Fais vivre tes résultats</h3><p>Ajoute tes chronos, épingle tes records et suis ta progression, distance par distance.</p></div>
-        <div class="fonction rv" style="--d:.16s"><div class="icone">➕</div><h3>Enrichis PR</h3><p>Il manque un événement ? Propose-le : il est vérifié puis ajouté pour toute la communauté.</p></div>
+  <!-- ═════════════ KM 7 · UN MAIL À VOS INSCRITS ═════════════ -->
+  <section class="km gris" id="km7" data-km="7">
+    <div class="wrap grille-2">
+      <div>
+        <div class="borne rv"><small>KM</small>7</div>
+        <h2 class="rv">Un mail à vos inscrits, et c’est parti.</h2>
+        <p class="intro rv">Rien à installer, rien à brancher. Vous envoyez à vos inscrits un mail qui présente PR, avec le lien de votre course. Même quand les inscriptions sont déjà closes : c’est entre l’inscription et le jour J que vos coureurs ont le plus envie de se retrouver.</p>
+        <ol class="etapes-km rv">
+          <li><b>Nous préparons votre page</b> à partir de votre site officiel, et elle passe en PR+.</li>
+          <li><b>Vous envoyez un mail à vos inscrits</b> avec le lien PR de votre course. Nous vous fournissons le texte et les visuels.</li>
+          <li><b>Vos coureurs se retrouvent</b> : participation, objectif, amis, échanges.</li>
+        </ol>
+      </div>
+      <div class="visuel-centre rv" style="--d:.1s">
+        <div class="halo"></div>
+        <div class="mail" aria-label="Exemple de mail envoyé aux inscrits avec le lien PR">
+          <div class="barre-mail"><i></i><i></i><i></i></div>
+          <div class="corps">
+            <div class="ok"><span>✓</span>Votre course approche !</div>
+            <table>
+              <tr><td>Événement</td><td class="nom-course">Votre course</td></tr>
+              <tr><td>Distance</td><td>10 km</td></tr>
+              <tr><td>Dossard</td><td>n° <span class="num-dossard">2027</span></td></tr>
+            </table>
+            <div class="bloc-pr">
+              <div class="paillettes" data-n="4" style="left:auto;width:22%" aria-hidden="true"></div>
+              <b>Ta course prend une nouvelle dimension avec PR</b>
+              <p>Retrouve les autres participants et prépare ta course ensemble.</p>
+              <div class="btn">Déclarer ma participation →</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═════ CHIFFRES ═════ -->
-  <section style="padding-top:0">
+  <!-- ═════════════ KM 8 · LE PARTENARIAT ═════════════ -->
+  <section class="km" id="km8" data-km="8">
     <div class="wrap">
-      <p class="sur-titre rv">Le catalogue</p>
-      <h2 class="rv">Les grandes courses de France, déjà dans ta poche.</h2>
-      <div class="chiffres">
-        <div class="chiffre rv"><b data-n="100">100</b><span>événements, vérifiés sur les sites officiels</span></div>
-        <div class="chiffre rv" style="--d:.08s"><b data-n="220" data-plus="1">220+</b><span>courses, route et trail</span></div>
-        <div class="chiffre rv" style="--d:.16s"><b data-n="4" data-suffixe="">4</b><span>distances phares : 5K, 10K, 21K et 42K</span></div>
-        <div class="chiffre rv" style="--d:.24s"><b data-n="0" data-suffixe=" €">0 €</b><span>pour rejoindre la communauté</span></div>
+      <div class="borne rv"><small>KM</small>8</div>
+      <h2 class="rv">Gratuit, et gagnant-gagnant.</h2>
+      <div class="duel">
+        <div class="camp vous rv">
+          <div class="paillettes" data-n="6" style="left:auto;width:34%" aria-hidden="true"></div>
+          <h3>Pour votre course</h3>
+          <p>Ce que PR vous apporte, sans frais.</p>
+          <ul class="coches">
+            <li>Votre course en tête de Découvrir, avec la pastille partenaire</li>
+            <li>Des participants qui se retrouvent avant le départ, sans travail de votre part</li>
+            <li>Chaque inscrit qui fait connaître votre course à ses amis</li>
+            <li>Votre course sur leur profil, bien après l’arrivée</li>
+          </ul>
+        </div>
+        <div class="x rv" aria-hidden="true">🤝</div>
+        <div class="camp nous rv" style="--d:.1s">
+          <h3>Ce que nous vous demandons</h3>
+          <p>Une seule chose, en échange.</p>
+          <ul class="coches">
+            <li>Présenter PR à vos inscrits, avec le lien de votre course</li>
+            <li>Par un mail dédié, ou dans une de vos newsletters</li>
+            <li>Au moment qui vous arrange, même inscriptions closes</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═════ FAQ ═════ -->
-  <section style="padding-top:0" id="faq">
+  <!-- ═════════════ KM 9 · VOS QUESTIONS ═════════════ -->
+  <section class="km gris" id="km9" data-km="9">
     <div class="wrap">
-      <p class="sur-titre rv">Questions</p>
-      <h2 class="rv">Tout savoir sur PR.</h2>
-      <div class="faq" id="faqListe">
-        <details class="rv"><summary>PR est-elle gratuite ?</summary><div class="rep">Oui, PR est gratuite. L’app est disponible sur l’App Store pour iPhone, et arrive bientôt sur Google Play pour Android.</div></details>
-        <details class="rv"><summary>Quelles courses trouve-t-on dans PR ?</summary><div class="rep">Des événements de course à pied sur route et en trail, du 5K au marathon, avec leurs dates, leurs lieux et leurs distances, vérifiés sur les sites officiels des organisateurs.</div></details>
-        <details class="rv"><summary>Ma course n’est pas dans PR, que faire ?</summary><div class="rep">Propose-la depuis l’app : elle est vérifiée puis ajoutée au catalogue pour toute la communauté. Tu peux aussi l’ajouter à tes courses en attendant.</div></details>
-        <details class="rv"><summary>Puis-je ajouter mes anciens résultats ?</summary><div class="rep">Oui. Ajoute tes chronos passés, choisis tes records pour ton Wall of PR et retrouve tout ton historique sur ton profil.</div></details>
-        <details class="rv"><summary>Qui voit mon profil et mes publications ?</summary><div class="rep">Tu partages avec tes amis et la communauté PR. Tous les détails sont dans notre <a href="confidentialite.html">politique de confidentialité</a>.</div></details>
-        <details class="rv"><summary>Comment vous contacter ?</summary><div class="rep">Écris-nous à <a href="mailto:contact@prapp.fr">contact@prapp.fr</a> ou passe par la <a href="support.html">page d’aide</a>.</div></details>
+      <div class="borne rv"><small>KM</small>9</div>
+      <h2 class="rv">Dernier kilomètre : vos questions.</h2>
+      <div class="faq">
+        <details class="rv"><summary>Combien coûte le partenariat ?</summary><div class="rep">Rien. Le partenariat PR+ est entièrement gratuit pour l’organisateur, comme l’application l’est pour les coureurs.</div></details>
+        <details class="rv"><summary>PR remplace-t-il notre billetterie ?</summary><div class="rep">Non. Les inscriptions restent sur votre plateforme habituelle. Sur PR, le coureur déclare sa participation, et la page de votre course renvoie vers votre lien d’inscription officiel.</div></details>
+        <details class="rv"><summary>Faut-il installer ou brancher quelque chose ?</summary><div class="rep">Non. Il n’y a aucune intégration technique : un mail à vos inscrits avec le lien de votre course suffit.</div></details>
+        <details class="rv"><summary>Ma course est-elle déjà sur PR ?</summary><div class="rep">Il y a de bonnes chances : PR référence déjà les grandes courses sur route et trail de France. Si la vôtre n’y est pas encore, nous l’ajoutons.</div></details>
+        <details class="rv"><summary>D’où viennent les informations de notre course ?</summary><div class="rep">De votre site officiel : nom, date, distances, horaires et lieu. Nous les corrigeons à votre demande à tout moment.</div></details>
       </div>
     </div>
   </section>
 
-  <!-- ═════ APPEL FINAL ═════ -->
-  <section class="final">
+  <!-- ═════════════ KM 10 · L’ARRIVÉE ═════════════ -->
+  <section class="arrivee" id="km10" data-km="10">
+    <div class="paillettes" data-n="30" aria-hidden="true"></div>
+    <div class="banderole" aria-hidden="true"><span>ARRIVÉE</span></div>
     <div class="wrap">
-      <img class="logo rv" src="img/logo-pr-blanc.png" alt="PR">
-      <h2 class="rv">Prêt pour ton prochain dossard ?</h2>
-      <p class="rv">Que tu prépares ta première course ou ton prochain record, PR t’aide à découvrir, partager et célébrer chaque arrivée.</p>
-      <div class="boutons-store rv">
+      <div class="medaille" id="medaille" aria-hidden="true">
+        <div class="ruban"></div>
+        <div class="disque"><img src="img/logo-pr-blanc.png" alt=""><small>FINISHER</small><span class="nom-course">Votre course</span></div>
+      </div>
+      <p class="chrono-final" id="chronoFinal">Bravo, vous avez bouclé les 10 km.</p>
+      <p class="record" id="record"></p>
+      <h2>Et si <span class="dore nom-course-dore">votre course</span> était la prochaine PR+ ?</h2>
+      <p class="sous-arrivee">Le 10 km des Champs-Élysées a ouvert la voie. Pour en parler, écrivez-nous à <a href="mailto:contact@prapp.fr">contact@prapp.fr</a>, et découvrez l’application que vos coureurs vont adorer.</p>
+      <div class="boutons-store">
         <a class="store" href="telecharger?s=site-bas&os=ios" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
           <span><small>Télécharger sur</small><b>App Store</b></span>
         </a>
         <a class="store" href="telecharger?s=site-bas&os=android" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00E0FF" d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.100V3.300c0-.5.2-.9.6-1.100z"/><path fill="#FFD400" d="m17 8.400-3.600 3.600L17 15.600l4-2.300c.8-.5.8-1.700 0-2.200z"/><path fill="#FF3A44" d="M13.400 12 3.600 21.800c.4.200.9.200 1.400-.1L17 15.600z"/><path fill="#00F076" d="M17 8.400 5 2.300c-.5-.3-1-.3-1.400-.1z"/></svg>
-          <span><small>Disponible sur</small><b>Google Play</b></span></a>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00E0FF" d="M3.6 2.2 13.4 12 3.6 21.8c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FFD400" d="m17 8.4-3.6 3.6L17 15.6l4-2.3c.8-.5.8-1.7 0-2.2z"/><path fill="#FF3A44" d="M13.4 12 3.6 21.8c.4.2.9.2 1.4-.1L17 15.6z"/><path fill="#00F076" d="M17 8.4 5 2.3c-.5-.3-1-.3-1.4-.1z"/></svg>
+          <span><small>Disponible sur</small><b>Google Play</b></span>
+        </a>
       </div>
+      <button type="button" class="rejouer" id="rejouer">↺ Recourir les 10 km</button>
     </div>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 PR</span>
+        <nav>
+          <a href="support.html">Support</a>
+          <a href="confidentialite.html">Confidentialité</a>
+          <a href="conditions.html">Conditions</a>
+          <a href="mailto:contact@prapp.fr">Contact</a>
+        </nav>
+      </div>
+    </footer>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 PR</span>
-    <nav>
-      <a href="support.html">Support</a>
-      <a href="confidentialite.html">Confidentialité</a>
-      <a href="conditions.html">Conditions</a>
-      <a href="mailto:contact@prapp.fr">Contact</a>
-    </nav>
-  </div>
-</footer>
-
-<script>
-(function(){
-  const reduit = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-
-  /* Barre du haut : fond au défilement */
-  const haut = $('#haut');
-  const hero = $('.hero');
-
-  /* Mot qui change dans le titre */
-  const mot = $('#mot');
-  if(!reduit){
-    const mots = ['fort','ensemble','loin','mieux'];
-    let i = 0;
-    setInterval(()=>{
-      mot.classList.add('sort');
-      setTimeout(()=>{
-        i = (i+1)%mots.length; mot.textContent = mots[i];
-        mot.classList.remove('sort'); mot.classList.add('entre');
-        void mot.offsetWidth; mot.classList.remove('entre');
-      },350);
-    },2800);
-  }
-
-  /* Bandeau des courses */
-  const noms = ['Marathon de Paris','SaintéLyon','Saucony 10 km de la Tour Eiffel','HOKA Semi Marathon de Paris','Seine-Marathon 76','Les Foulées de Vincennes','10km Paris 17','Marathon de Vannes','Marathon Vert Rennes','Harmonie Mutuelle Marathon de Tours'];
-  const piste = $('#noms');
-  piste.innerHTML = [...noms,...noms].map(n=>`<span>${n}</span>`).join('');
-
-  /* Apparition au défilement */
-  const vus = new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){ e.target.classList.add('vu'); vus.unobserve(e.target); }
-  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-  $$('.rv').forEach(el=>vus.observe(el));
-
-  /* Parcours : écran collé, bulle, rail */
-  const etapes = $$('.etape'), ecrans = $$('#cadre .ecran'), bulle = $('#bulle'), rail = $('#rail'), histoire = $('#histoire');
-  let actif = -1;
-  function activer(n){
-    if(n===actif) return; actif = n;
-    etapes.forEach((e,i)=>{ e.classList.toggle('on',i===n); e.classList.toggle('fait',i<n); });
-    const k = etapes[n].dataset.ecran;
-    ecrans.forEach(img=>img.classList.toggle('on',img.dataset.k===k));
-    bulle.classList.add('change');
-    setTimeout(()=>{ bulle.textContent = etapes[n].dataset.bulle; bulle.classList.remove('change'); },200);
-  }
-  const suivi = new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting) activer(etapes.indexOf(e.target));
-  }),{rootMargin:'-45% 0px -45% 0px'});
-  etapes.forEach(e=>suivi.observe(e));
-  activer(0);
-
-  /* Défilement : rail + parallaxe + barre */
-  let tic = false;
-  function maj(){
-    tic = false;
-    const y = scrollY;
-    haut.classList.toggle('fond', y > 40);
-    if(y < innerHeight*1.4) hero.style.setProperty('--py', y), $('#telephones').style.setProperty('--py', y);
-    const r = histoire.getBoundingClientRect();
-    const p = (innerHeight*.5 - r.top) / r.height;
-    rail.parentNode.style.setProperty('--p', Math.max(0,Math.min(1,p)));
-    rail.style.setProperty('--p', Math.max(0,Math.min(1,p)));
-  }
-  addEventListener('scroll',()=>{ if(!tic){ tic = true; requestAnimationFrame(maj); } },{passive:true});
-  addEventListener('resize',maj); maj();
-
-  /* Puces du héros → étape correspondante */
-  $$('.puce').forEach(b=>b.addEventListener('click',()=>{
-    const e = etapes[+b.dataset.etape];
-    const colle = getComputedStyle($('.colle')).display !== 'none';
-    e.scrollIntoView({behavior:reduit?'auto':'smooth',block:colle?'center':'start'});
-  }));
-
-  /* Démo Découvrir */
-  const courses = [
-    {n:'Saucony 10 km de la Tour Eiffel',q:'6 déc. 2026 · Paris',d:[10],i:'saucony'},
-    {n:'Les Foulées de Vincennes',q:'févr. 2027 · Vincennes',d:[5,10],i:'vincennes'},
-    {n:'Seine-Marathon 76',q:'26-27 sept. 2026 · Rouen',d:[10,21,42],i:'seine'},
-    {n:'Marathon Vert Rennes',q:'17-18 oct. 2026 · Rennes',d:[5,10,42],i:'rennes'},
-    {n:'10km Paris 17 Onatera',q:'29 nov. 2026 · Paris',d:[10],i:'paris17'}
-  ];
-  const liste = $('#liste');
-  liste.innerHTML = courses.map(c=>`
-    <div class="course" data-d="${c.d.join(',')}">
-      <img src="img/course-${c.i}.jpg" alt="" loading="lazy">
-      <div class="txt"><h4>${c.n}</h4><div class="qd">${c.q}</div>
-      <div class="dist">${c.d.map(x=>`<b data-x="${x}">${x}K</b>`).join('')}</div></div>
-    </div>`).join('');
-  const cartes = $$('.course',liste), compte = $('#compte');
-  function filtrer(d){
-    let nb = 0;
-    cartes.forEach(c=>{
-      const ok = d===0 || c.dataset.d.split(',').includes(String(d));
-      c.classList.toggle('cache',!ok); if(ok) nb++;
-      $$('b',c).forEach(b=>b.classList.toggle('sel', d!==0 && +b.dataset.x===d));
-    });
-    compte.textContent = nb + (nb>1?' événements trouvés':' événement trouvé');
-  }
-  $$('#pills button').forEach(b=>b.addEventListener('click',()=>{
-    $$('#pills button').forEach(x=>x.classList.toggle('on',x===b));
-    filtrer(+b.dataset.d);
-  }));
-
-  /* Chiffres qui montent */
-  const fin = new IntersectionObserver(es=>es.forEach(e=>{
-    if(!e.isIntersecting) return; fin.unobserve(e.target);
-    const el = e.target, cible = +el.dataset.n, plus = el.dataset.plus ? '+' : '', suf = el.dataset.suffixe || '';
-    if(reduit || cible===0){ return; }
-    const t0 = performance.now(), dur = 1400;
-    (function pas(t){
-      const k = Math.min(1,(t-t0)/dur), v = Math.round(cible*(1-Math.pow(1-k,3)));
-      el.textContent = v + plus + suf;
-      if(k<1) requestAnimationFrame(pas);
-    })(t0);
-  }),{threshold:.6});
-  $$('.chiffre b').forEach(b=>fin.observe(b));
-
-  /* FAQ : une seule question ouverte à la fois */
-  const qs = $$('#faqListe details');
-  qs.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) qs.forEach(o=>{ if(o!==d) o.open = false; }); }));
-})();
-</script>
+<script src="site.js?v=20261205c"></script>
+<script src="course.js?v=20261205c"></script>
 </body>
 </html>
