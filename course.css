@@ -572,3 +572,8 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* KM 5 : passage au 5e km = petit bonus discret, sous l’échelle des ligues */
 .passage{margin-top:18px;gap:5px;padding:5px 12px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
 .passage b{font-size:14px;font-weight:800;color:#fff}
+
+/* Moins de vide entre les kilomètres, « KM » réduit de 30 % dans la bulle */
+.km{padding:68px 0}
+.borne small{font-size:.7em}
+@media (max-width:1000px){ .km{padding:52px 0} }
