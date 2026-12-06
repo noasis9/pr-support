@@ -50,17 +50,32 @@
   /* ═════ Départ : feux puis coup de pistolet ═════ */
   const pistolet = $('#pistolet'), feux = $$('.feux i'), texteDepart = $('#pistoletTexte');
   let t0 = performance.now(), compte = false;
+  // Compte à rebours en grand, au centre de l’écran (3, 2, 1, Partez !)
+  const grandCompte = document.createElement('div');
+  grandCompte.className = 'compte-depart'; grandCompte.setAttribute('aria-hidden','true');
+  document.body.appendChild(grandCompte);
+  function afficherCompte(txt, cls){
+    grandCompte.innerHTML = `<span class="${cls}">${txt}</span>`;
+    grandCompte.classList.add('on');
+    pistolet.classList.remove('tic'); void pistolet.offsetWidth; pistolet.classList.add('tic');
+    if(navigator.vibrate) navigator.vibrate(cls==='go' ? [40,40,80] : 25);
+  }
   pistolet.addEventListener('click',()=>{
     if(compte) return; compte = true;
     const etapes = ['3','2','1'];
     feux.forEach(f=>f.className='');
-    etapes.forEach((t,i)=>setTimeout(()=>{ feux[i].className='rouge'; texteDepart.textContent = t; }, reduit ? 0 : i*550));
+    etapes.forEach((t,i)=>setTimeout(()=>{ feux[i].className='rouge'; texteDepart.textContent = t; if(!reduit) afficherCompte(t,'pret'); }, reduit ? 0 : i*650));
     setTimeout(()=>{
       feux.forEach(f=>f.className='vert'); texteDepart.textContent = 'Partez !';
+      if(!reduit){ afficherCompte('Partez !','go'); grandCompte.classList.add('flash'); }
       relancer(false);
-      scrollTo({top:marques[1]+2, behavior:reduit?'auto':'smooth'});
+      // On descend franchement : le kilomètre 1 arrive juste sous la barre du haut
+      const navH = $('nav.haut') ? $('nav.haut').offsetHeight : 70;
+      const cible = $('#km1').getBoundingClientRect().top + scrollY - navH - 20;
+      setTimeout(()=>scrollTo({top:Math.max(marques[1]+2, cible), behavior:reduit?'auto':'smooth'}), reduit ? 0 : 420);
+      setTimeout(()=>{ grandCompte.classList.remove('on','flash'); }, 1000);
       setTimeout(()=>{ feux.forEach(f=>f.className=''); texteDepart.textContent = 'Prendre le départ'; compte = false; }, 2600);
-    }, reduit ? 0 : 1650);
+    }, reduit ? 0 : 1950);
   });
 
   /* ═════ Distance = position dans la page ═════ */

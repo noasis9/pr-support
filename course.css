@@ -632,3 +632,18 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .bib-face b{font-size:5.6cqw}
 }
 .bib.moi .etiq{top:-19px}
+
+/* Départ : grand compte à rebours au centre de l’écran (2026-12-05) */
+.compte-depart{position:fixed;inset:0;z-index:80;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at 50% 50%,rgba(0,20,90,.55),rgba(0,20,90,.15) 55%,rgba(0,20,90,0) 75%)}
+.compte-depart.on{opacity:1}
+.compte-depart span{font-family:'Alexandria',sans-serif;font-weight:900;line-height:1;letter-spacing:-.04em;color:#fff;white-space:nowrap;
+  animation:compte-pop .6s cubic-bezier(.2,1.5,.4,1) both}
+.compte-depart span.pret{font-size:min(46vw,340px);text-shadow:0 0 30px rgba(255,59,78,.9),0 0 80px rgba(255,59,78,.55),0 12px 40px rgba(0,0,0,.35)}
+.compte-depart span.go{font-size:min(19vw,200px);color:#fff;text-shadow:0 0 24px rgba(34,212,107,1),0 0 34px rgba(34,212,107,.9),0 0 90px rgba(34,212,107,.55),0 12px 40px rgba(0,0,0,.3);animation:compte-go .75s cubic-bezier(.2,1.6,.4,1) both}
+.compte-depart.flash{animation:compte-flash .8s ease-out}
+@keyframes compte-pop{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}55%{opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+@keyframes compte-go{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.15) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes compte-flash{0%{background-color:rgba(34,212,107,.5)}100%{background-color:rgba(34,212,107,0)}}
+.pistolet.tic{animation:pistolet-tic .35s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pistolet-tic{0%{transform:scale(.94)}100%{transform:scale(1)}}
