@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="vitrine.css?v=20261205g">
-<link rel="stylesheet" href="course.css?v=20261205g">
+<link rel="stylesheet" href="vitrine.css?v=20261205h">
+<link rel="stylesheet" href="course.css?v=20261205h">
 </head>
 <body>
 
@@ -99,8 +99,7 @@
   <section class="km" id="km1" data-km="1">
     <div class="wrap grille-2">
       <div>
-        <div class="borne rv"><small>KM</small>1</div>
-        <h2 class="rv">Ils trouvent leur prochaine course.</h2>
+        <div class="km-tete rv"><div class="borne"><small>KM</small>1</div><h2>Trouver sa prochaine course</h2></div>
         <p class="intro rv">PR est le réseau social des coureurs. Dans l’onglet Découvrir, plus de 600 courses en France, avec le nombre de coureurs PR déjà inscrits. En PR+, <b class="nom-course">votre course</b> apparaît en haut de la liste avec la pastille « Course partenaire ».</p>
         <div class="interrupteur rv">
           <button type="button" id="interPR" role="switch" aria-checked="false" aria-label="Activer PR+"><i></i></button>
@@ -111,7 +110,7 @@
           <li>Un renvoi direct vers votre inscription officielle</li>
           <li>Le nombre de coureurs PR inscrits, visible de tous</li>
         </ul>
-        <p class="pour-vous rv"><b>Pour vous</b>Les coureurs qui cherchent une course voient la vôtre en premier.</p>
+        <p class="pour-vous rv"><b><span class="emo">🎁</span>Pour vous</b>Les coureurs qui cherchent une course voient la vôtre en premier.</p>
       </div>
       <div class="visuel-centre rv" style="--d:.1s">
         <div class="halo"></div>
@@ -133,10 +132,9 @@
   <section class="km gris" id="km2" data-km="2">
     <div class="wrap grille-2">
       <div>
-        <div class="borne rv"><small>KM</small>2</div>
-        <h2 class="rv">Ils annoncent leur participation.</h2>
+        <div class="km-tete rv"><div class="borne"><small>KM</small>2</div><h2>Rejoindre sa course</h2></div>
         <p class="intro rv">Le coureur ajoute votre course à son profil avec son objectif de temps. Son dossard apparaît dans le fil de ses amis, avec le compte à rebours jusqu’au départ.</p>
-        <p class="pour-vous rv"><b>Pour vous</b>Chaque inscrit fait connaître votre course à tout son entourage.</p>
+        <p class="pour-vous rv"><b><span class="emo">🎁</span>Pour vous</b>Chaque inscrit fait connaître votre course à tout son entourage.</p>
       </div>
       <div class="visuel-centre rv" style="--d:.1s">
         <div class="halo"></div>
@@ -149,15 +147,14 @@
   <section class="km" id="km3" data-km="3">
     <div class="wrap grille-2">
       <div>
-        <div class="borne rv"><small>KM</small>3</div>
-        <h2 class="rv">Ils se retrouvent entre participants.</h2>
+        <div class="km-tete rv"><div class="borne"><small>KM</small>3</div><h2>Découvrir les participants</h2></div>
         <p class="intro rv">Liste des inscrits, espace d’échange propre à la course, et surtout les coureurs qui visent le même chrono : des partenaires pour s’entraîner, des lièvres pour le jour J.</p>
         <div class="choix-chrono rv">
           <div class="cc-tete"><label for="objectif">Votre objectif sur 10 km</label><output id="objectifVal">50:00</output></div>
           <input type="range" id="objectif" min="1800" max="4500" step="30" value="3000">
           <div class="legende"><span>30:00</span><span>1:15:00</span></div>
         </div>
-        <p class="pour-vous rv"><b>Pour vous</b>Des participants impliqués des semaines avant le départ, qui embarquent leurs amis.</p>
+        <p class="pour-vous rv"><b><span class="emo">🎁</span>Pour vous</b>Des participants impliqués des semaines avant le départ, qui embarquent leurs amis.</p>
       </div>
       <div class="allure-demo rv" style="--d:.1s">
         <div class="ad-tete"><b>👟 Coureurs à ton allure</b><span class="ad-tag">Exemple</span></div>
@@ -171,10 +168,9 @@
   <!-- ═════════════ KM 4 · ILS PUBLIENT LEUR RÉSULTAT ═════════════ -->
   <section class="km gris" id="km4" data-km="4">
     <div class="wrap">
-      <div class="borne rv"><small>KM</small>4</div>
-      <h2 class="rv">Ils publient leur résultat.</h2>
+      <div class="km-tete rv"><div class="borne"><small>KM</small>4</div><h2>Partager son résultat</h2></div>
       <p class="intro rv">Chrono, objectif atteint, photo : le résultat rejoint leur Mur des dossards, visible par leurs amis pendant des années. Touchez un dossard pour le retourner.</p>
-      <p class="pour-vous rv"><b>Pour vous</b>Votre course reste sur leur profil et donne envie aux autres de s’inscrire l’an prochain.</p>
+      <p class="pour-vous rv"><b><span class="emo">🎁</span>Pour vous</b>Votre course reste sur leur profil et donne envie aux autres de s’inscrire l’an prochain.</p>
       <div class="mur" id="mur"></div>
     </div>
   </section>
@@ -186,8 +182,7 @@
       <div class="bandeau-mi rv" aria-hidden="true"><span>Mi-parcours</span><i></i><span>Les ligues</span></div>
       <div class="grille-2">
         <div>
-          <div class="borne blanche rv"><small>KM</small>5</div>
-          <h2 class="rv">Plus vos inscrits sont sur PR, plus votre course grimpe.</h2>
+          <div class="km-tete rv"><div class="borne blanche"><small>KM</small>5</div><h2>Plus vos inscrits sont sur PR, plus votre course grimpe.</h2></div>
           <p class="intro rv">Chaque course a sa ligue, de Bronze à Élite, selon le nombre de participants sur PR. À chaque palier, tous vos participants sont prévenus : ils en parlent autour d’eux.</p>
           <p class="passage rv"><span>Passage au 5<sup>e</sup> km en</span><b id="passage5">22:30</b></p>
           <div class="echelle rv" id="echelle"></div>
@@ -216,8 +211,7 @@
   <!-- ═════════════ KM 6 · LE PARTENAIRE ═════════════ -->
   <section class="km" id="km6" data-km="6">
     <div class="wrap">
-      <div class="borne rv"><small>KM</small>6</div>
-      <h2 class="rv">Ils ont déjà pris le départ avec nous.</h2>
+      <div class="km-tete rv"><div class="borne"><small>KM</small>6</div><h2>Ils ont déjà pris le départ avec nous.</h2></div>
       <div class="partenaire rv" id="cartePartenaire">
         <div class="photo">
           <img src="img/photo-champs-elysees.webp" alt="Le départ du 10 km des Champs-Élysées, devant l’Arc de Triomphe" loading="lazy">
@@ -246,8 +240,7 @@
   <section class="km gris" id="km7" data-km="7">
     <div class="wrap grille-2">
       <div>
-        <div class="borne rv"><small>KM</small>7</div>
-        <h2 class="rv">Un mail à vos inscrits, et c’est parti.</h2>
+        <div class="km-tete rv"><div class="borne"><small>KM</small>7</div><h2>Un mail à vos inscrits, et c’est parti.</h2></div>
         <p class="intro rv">Rien à installer, rien à brancher : un mail à vos inscrits qui présente PR, avec le lien de votre course. Même inscriptions closes.</p>
         <ol class="etapes-km rv">
           <li><b>Nous préparons votre page</b> à partir de votre site officiel, et elle passe en PR+.</li>
@@ -281,8 +274,7 @@
   <!-- ═════════════ KM 8 · LE PARTENARIAT ═════════════ -->
   <section class="km" id="km8" data-km="8">
     <div class="wrap">
-      <div class="borne rv"><small>KM</small>8</div>
-      <h2 class="rv">Gratuit, et gagnant-gagnant.</h2>
+      <div class="km-tete rv"><div class="borne"><small>KM</small>8</div><h2>Un partenariat 100 % gratuit !</h2></div>
       <div class="duel">
         <div class="camp vous rv">
           <div class="paillettes" data-n="6" style="left:auto;width:34%" aria-hidden="true"></div>
@@ -310,8 +302,7 @@
   <!-- ═════════════ KM 9 · VOS QUESTIONS ═════════════ -->
   <section class="km gris" id="km9" data-km="9">
     <div class="wrap">
-      <div class="borne rv"><small>KM</small>9</div>
-      <h2 class="rv">Dernier kilomètre : vos questions.</h2>
+      <div class="km-tete rv"><div class="borne"><small>KM</small>9</div><h2>Dernier kilomètre : vos questions.</h2></div>
       <div class="faq">
         <details class="rv"><summary>Combien coûte le partenariat ?</summary><div class="rep">Rien. PR+ est gratuit pour vous, comme l’application pour les coureurs.</div></details>
         <details class="rv"><summary>PR remplace-t-il notre billetterie ?</summary><div class="rep">Non. Les inscriptions restent chez vous : la page de votre course renvoie vers votre lien officiel.</div></details>
@@ -361,7 +352,7 @@
   </section>
 </main>
 
-<script src="site.js?v=20261205g"></script>
-<script src="course.js?v=20261205g"></script>
+<script src="site.js?v=20261205h"></script>
+<script src="course.js?v=20261205h"></script>
 </body>
 </html>

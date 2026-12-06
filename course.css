@@ -528,3 +528,31 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .btn-telecharger span{display:none}
 }
 
+/* 2026-12-05 : bulle du km + titre sur une ligne, « KM » à la taille du chiffre, sans coche */
+.km-tete{display:flex;align-items:center;gap:20px}
+.km-tete .borne{flex:none;margin-bottom:0}
+.km-tete h2{margin:0}
+.borne small{font-size:inherit;font-weight:900;letter-spacing:-.02em;opacity:1}
+.borne::after{display:none}
+.pour-vous b{display:flex;align-items:center;gap:7px}
+.pour-vous .emo{font-size:15px;letter-spacing:0;transform:translateY(-2px)}
+/* KM 6 : carte partenaire plus discrète */
+.partenaire{max-width:920px;min-height:0}
+.partenaire .contenu{padding:32px 36px}
+.partenaire h3{font-size:clamp(24px,2.6vw,32px)}
+.partenaire .duo{left:22px;bottom:22px}
+.partenaire .duo .tuile{width:70px;height:70px;border-radius:19px}
+.partenaire .badge-or{font-size:12px}
+.partenaire p{margin-top:12px;font-size:16px}
+.partenaire .mis{margin-top:20px;gap:9px}
+.partenaire .mis div{padding:10px 14px;border-radius:14px;font-size:14.5px}
+.partenaire .mis span{width:30px;height:30px;border-radius:10px;font-size:15px}
+/* KM 8 : « Ce que nous vous demandons » dans un cadre */
+.camp.nous{background:#EEF4FF;border:1.5px solid rgba(0,91,253,.18)}
+@media (max-width:640px){
+  .km-tete{gap:14px}
+  .km-tete .borne{font-size:26px;padding:8px 14px 9px;border-radius:12px}
+  .partenaire .photo{min-height:210px}
+  .partenaire .contenu{padding:8px 24px 28px}
+  .partenaire .duo .tuile{width:58px;height:58px;border-radius:16px}
+}
