@@ -728,3 +728,15 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .demo-ligue .nb > span:last-child{font-size:min(18px,4cqw)}
   .demo-ligue .badge-ligue{font-size:min(15px,3.6cqw);padding:min(8px,1.9cqw) min(15px,3.1cqw);gap:min(7px,1.6cqw)}
 }
+
+/* KM2 : dossard sans J-X, distance + objectif centrés, « Nouvel objectif ! » au-dessus */
+.bib-sim .grosse{margin-top:auto}
+.bib-sim .pil{margin-top:2.6cqw;margin-bottom:auto}
+.sim-droite{min-width:0}
+.sim-nouvel{margin:0 0 8px;text-align:center;font-weight:900;font-size:17px;color:var(--noir);letter-spacing:-.01em;
+  opacity:0;transform:translateY(6px) scale(.9);transition:opacity .3s .2s,transform .45s .2s cubic-bezier(.2,1.6,.4,1)}
+.sim-ins.ajoute .sim-nouvel{opacity:1;transform:none}
+@media (max-width:640px){ .sim-droite{width:100%;max-width:320px;justify-self:center} .sim-scene{max-width:none} }
+@media (prefers-reduced-motion:reduce){ .sim-nouvel{transition:none} }
+.bib-sim .bib-face > .bib-tete{position:absolute;top:5.5cqw;left:9cqw;right:7cqw}
+.bib-sim .bib-face{padding-bottom:7.8cqw}
