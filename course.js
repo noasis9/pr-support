@@ -142,6 +142,7 @@
   const MOTS = ['', 'C’est parti !', 'Belle foulée', 'Trouvez votre lièvre', 'Déjà un souvenir', 'Mi-parcours !', 'Premier partenaire en vue', 'Plus que 3 km', 'Le sprint approche', 'Dernier kilomètre !'];
   const bulle = $('#tour'); let cache;
   function tour(k){
+    return; // bulles de passage au km retirées (2026-12-06)
     bulle.innerHTML = `<span class="t-km">KM ${k}</span><span class="t-temps">${chrono(k*allure)}</span><span class="t-msg">${MOTS[k]}</span>`;
     bulle.classList.add('vu'); clearTimeout(cache);
     cache = setTimeout(()=>bulle.classList.remove('vu'), 2300);

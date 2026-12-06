@@ -743,3 +743,4 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* KM2 : distance au centre exact du dossard, objectif au milieu entre la distance et le bas */
 .bib-sim .bib-face > .grosse{position:absolute;margin:0;left:51%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 .bib-sim .bib-face > .pil{position:absolute;margin:0;left:51%;top:calc(75% + 4.04cqw);transform:translate(-50%,-50%);white-space:nowrap}
+#tour{display:none}
