@@ -528,6 +528,3 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .btn-telecharger span{display:none}
 }
 
-/* Version allégée (2026-12-05) : 4 dossards, une seule demande en grand */
-.mur .bib:nth-child(n+5){display:none}
-.une-chose{margin-top:14px;font-size:clamp(24px,2.4vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
