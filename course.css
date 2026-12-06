@@ -575,5 +575,5 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 
 /* Moins de vide entre les kilomètres, « KM » réduit de 30 % dans la bulle */
 .km{padding:68px 0}
-.borne small{font-size:.7em}
+.borne small{font-size:.7em;opacity:.8}
 @media (max-width:1000px){ .km{padding:52px 0} }
