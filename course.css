@@ -556,3 +556,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .partenaire .contenu{padding:8px 24px 28px}
   .partenaire .duo .tuile{width:58px;height:58px;border-radius:16px}
 }
+
+/* Arrivée : le mot « ARRIVÉE » au-dessus de la médaille, le damier seul en haut */
+.mot-arrivee{margin-bottom:26px;padding:8px 30px;border-radius:12px;background:#fff;color:#005BFD;font-weight:900;font-size:26px;letter-spacing:.24em;line-height:1.2;box-shadow:0 10px 24px rgba(0,10,60,.3)}
+@media (max-width:640px){ .mot-arrivee{font-size:20px;padding:6px 22px;margin-bottom:20px} }
