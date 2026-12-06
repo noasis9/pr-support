@@ -40,7 +40,7 @@
     allure = a; ecrire('pr-allure',a);
     boutonsAllure.forEach(b=>b.setAttribute('aria-checked', String(+b.dataset.allure===a)));
     $('#mAllure').textContent = chrono(a);
-    const p5 = $('#passage5'); if(p5) p5.textContent = chrono(5*a);
+    const p5 = $('#passage5'); if(p5) p5.textContent = chrono(5*a).replace(':','’');
     if(depuisClic && !objectifTouche) choisirObjectif(10*a);
     majBibMoi();
     maj();
