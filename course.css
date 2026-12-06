@@ -665,3 +665,12 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 
 /* Phrase du départ : une seule ligne */
 .depart .defi{max-width:none;white-space:nowrap;font-size:clamp(17px,4.9vw,26px)}
+
+/* KM5 : carte plus large, chiffre + « participants » collés à la flamme */
+@media (min-width:1001px){ #km5 .grille-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.demo-ligue .nb{flex:none;gap:8px}
+.demo-ligue .nb b{min-width:0;text-align:left}
+.demo-ligue .tete > :last-child{flex:none}
+@media (max-width:640px){
+  .demo-ligue .tete{flex-direction:column;align-items:flex-start;gap:10px}
+}
