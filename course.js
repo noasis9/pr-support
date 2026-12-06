@@ -233,8 +233,8 @@
         <b>${echapper(c.n)}</b>
         <small>${cal}${c.q}</small>
         <span class="fe-dists">${c.d.map(x=>`<span class="fe-dist">${x}</span>`).join('')}</span>
-        <span class="fe-part">${c.p>=10?`<span class="fe-av">${AVATARS.map(a=>`<i style="background:${a}"></i>`).join('')}</span>`:''}<span class="fe-feu">🔥</span>${c.p} participant${c.p>1?'s':''} PR</span>
-      </div>${badge}
+        <span class="fe-part">${c.p>=10?`<span class="fe-av">${AVATARS.map(a=>`<i style="background:${a}"></i>`).join('')}</span>`:''}<span class="fe-feu">🔥</span>${c.p} participant${c.p>1?'s':''}${badge}</span>
+      </div>
     </div>`).join('');
   const cartes = $$('.fe-carte',feListe);
   let prActif = false, interTouche = false;

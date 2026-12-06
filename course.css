@@ -655,3 +655,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* Départ : la phrase « à vous de courir » mise en avant, juste au-dessus du formulaire */
 .depart .defi{margin-top:26px;max-width:620px;font-size:clamp(21px,2vw,26px);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#fff;text-wrap:balance}
 .depart .defi + .sas{margin-top:16px}
+
+/* Découvrir : logo PR+ dans la ligne des participants, calé à droite */
+.fe-part{width:100%}
+.fe-carte .fe-badge{position:static;margin-left:auto;line-height:1}
