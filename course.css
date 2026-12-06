@@ -577,3 +577,58 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 .km{padding:68px 0}
 .borne small{font-size:.7em}
 @media (max-width:1000px){ .km{padding:52px 0} }
+
+/* ── KM 1 : vignettes Découvrir fidèles à l’app (2026-12-05) ── */
+.fe-liste{height:calc(5 * 30cqw)}
+.fe-carte{height:27cqw;padding:0;gap:0;align-items:stretch;overflow:hidden;border-radius:4.2cqw;box-shadow:0 1.2cqw 3.5cqw rgba(0,20,80,.10);border:.25cqw solid #EEF0F4}
+.iphone .ecran .fe-carte img,.fe-carte.moi .fe-photo{width:27cqw;height:auto;border-radius:0;align-self:stretch;flex:none}
+.fe-carte.moi .fe-photo{font-size:6cqw}
+.fe-carte .fe-txt{padding:2.4cqw 3cqw 2.2cqw 3.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.fe-carte b{font-size:3.7cqw;font-weight:800}
+.fe-carte small{display:flex;align-items:center;gap:1cqw;margin-top:0;font-size:2.9cqw;color:#7A7F8C}
+.fe-carte small svg{width:3cqw;height:3cqw;flex:none;color:#8A8F9C}
+.fe-dists{display:flex;gap:1.2cqw}
+.fe-carte .fe-dist{margin-top:0;padding:.6cqw 2.2cqw;font-size:2.9cqw;background:#E6EEFF}
+.fe-part{display:flex;align-items:center;gap:1cqw;font-size:2.9cqw;font-weight:600;color:#111;white-space:nowrap}
+.fe-av{display:flex;margin-right:.6cqw}
+.fe-av i{width:4.2cqw;height:4.2cqw;border-radius:50%;border:.5cqw solid #fff;margin-left:-1.6cqw}
+.fe-av i:first-child{margin-left:0}
+.fe-feu{font-size:3cqw;transform:translateY(-.3cqw)}
+.fe-carte .fe-badge{right:3cqw;bottom:2.4cqw;font-size:3.8cqw}
+.iphone .ecran .fe-carte .fe-badge img{height:3.1cqw}
+
+/* ── KM 4 : dossards résultats dorés, comme dans l’app (2026-12-05) ── */
+.mur{gap:16px}
+.bib{aspect-ratio:1.7/1;container-type:inline-size}
+.bib-face,.bib-dos{border-radius:2cqw;box-shadow:0 14px 28px -14px rgba(0,20,90,.5)}
+.bib-face{padding:5.5cqw 7cqw 5cqw 9cqw;justify-content:flex-start;align-items:center}
+.bib-face::before{background:linear-gradient(180deg,rgba(0,10,40,.55),rgba(0,10,40,.12) 45%,rgba(0,10,40,.35))}
+.bib-face .bande{position:absolute;left:0;top:0;bottom:0;width:3.8cqw;z-index:1;
+  background:linear-gradient(90deg,#8C650E,#D6A11A 30%,#FFF0B6 55%,#E9C451 70%,#A67C24);box-shadow:1px 0 3px rgba(0,0,0,.25)}
+.bib-face .trou{position:absolute;z-index:2;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#fff;box-shadow:inset 0 .3cqw .5cqw rgba(0,0,0,.25)}
+.bib-face .t1{left:1cqw;top:3.5cqw}.bib-face .t2{left:1cqw;bottom:3.5cqw}
+.bib-face .t3{right:1.8cqw;top:3.5cqw}.bib-face .t4{right:1.8cqw;bottom:3.5cqw}
+.bib-tete{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:2cqw;min-width:0}
+.bib-face b{font-size:5.2cqw;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.bib-pr{height:4.4cqw;width:auto;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.bib-face .grosse{margin-top:auto;font-size:17cqw;line-height:.95;letter-spacing:-.03em;text-shadow:0 .6cqw 2.4cqw rgba(0,0,0,.35)}
+.bib-face .grosse em{color:transparent;background:linear-gradient(180deg,#A67C24 0%,#F2D36B 16%,#D6A11A 38%,#E9C451 52%,#FFF0B6 64%,#EACB62 76%,#B58516 90%,#8C650E 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 .5cqw 1.2cqw rgba(0,0,0,.35))}
+.bib-face .pil{margin-top:-1.4cqw;margin-bottom:auto;display:inline-flex;align-items:center;gap:1.2cqw;padding:1.2cqw 3.2cqw 1.2cqw 2.4cqw;font-size:4.6cqw;font-weight:800;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.45);box-shadow:0 .6cqw 2cqw rgba(0,0,0,.18);text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.bib-face .pil .med{font-size:4cqw;transform:translateY(-.3cqw)}
+/* Votre course : dossard or plein, sans photo (comme un résultat sans photo dans l’app) */
+.bib.moi .bib-face{outline:none;padding-top:5.5cqw;background-image:linear-gradient(135deg,#8C650E 0%,#D6A11A 22%,#F2D36B 40%,#FFF0B6 52%,#E9C451 64%,#B58516 84%,#8C650E 100%)}
+.bib.moi .bib-face::before{background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.3),transparent 55%)}
+.bib.moi .bib-face .bande{background:linear-gradient(90deg,#6E4F0A,#B58516 45%,#8C650E)}
+.bib.moi .bib-face .grosse em{color:#fff;background:none;filter:none;text-shadow:0 .6cqw 2.4cqw rgba(80,50,0,.35)}
+.bib-dos{border-radius:2cqw;padding:4cqw;gap:1.5cqw}
+.bib-dos > span:first-child{font-size:5cqw}
+.bib-dos .gros{font-size:11cqw}
+.bib-dos small{font-size:4.2cqw}
+.bib-dos .ok{font-size:4.2cqw;padding:1.4cqw 3.4cqw}
+@media (max-width:640px){
+  .mur{gap:10px}
+  .bib-face .grosse{font-size:17cqw}
+  .bib-face b{font-size:5.6cqw}
+}
+.bib.moi .etiq{top:-19px}

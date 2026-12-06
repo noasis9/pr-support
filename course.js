@@ -200,25 +200,32 @@
 
   /* ═════ KM 1 · Découvrir, avec ou sans PR+ ═════ */
   const COURSES = [
-    {n:'10Km des Champs-Élysées FULFIL', q:'7 févr. 2027 · Paris', d:'10K', img:'img/photo-champs-elysees.webp', pr:true},
-    {n:'Saucony 10Km de la Tour Eiffel', q:'déc. 2027 · Paris', d:'10K', img:'img/course-saucony.jpg'},
-    {n:'Les Foulées de Vincennes', q:'févr. 2027 · Vincennes', d:'5K · 10K', img:'img/course-vincennes.jpg'},
-    {n:'Seine-Marathon 76', q:'sept. 2027 · Rouen', d:'10K · 21K', img:'img/course-seine.jpg'},
-    {n:'Marathon Vert Rennes', q:'oct. 2027 · Rennes', d:'10K · 42K', img:'img/course-rennes.jpg'},
-    {moi:true, n:'Votre course', q:'2027 · votre ville', d:'10K'}
+    {n:'10Km des Champs-Élysées FULFIL', q:'7 févr. 2027 · Paris', d:['10K'], img:'img/photo-champs-elysees.webp', pr:true, p:34},
+    {n:'Saucony 10Km de la Tour Eiffel', q:'décembre 2027 · Paris', d:['10K'], img:'img/course-saucony.jpg', p:12},
+    {n:'Les Foulées de Vincennes', q:'février 2027 · Vincennes', d:['5K','10K'], img:'img/course-vincennes.jpg', p:9},
+    {n:'Seine-Marathon 76', q:'septembre 2027 · Rouen', d:['10K','21K'], img:'img/course-seine.jpg', p:6},
+    {n:'Marathon Vert Rennes', q:'octobre 2027 · Rennes', d:['10K','42K'], img:'img/course-rennes.jpg', p:4},
+    {moi:true, n:'Votre course', q:'2027 · votre ville', d:['10K'], p:18}
   ];
   const feListe = $('#feListe'), inter = $('#interPR');
   const badge = '<span class="fe-badge"><img src="img/logo-pr-blanc.png" alt="">+</span>';
+  const cal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const AVATARS = ['#FF6B6B','#4C8DFF','#2E3A59'];
   feListe.innerHTML = COURSES.map(c=>`
     <div class="fe-carte${c.moi?' moi':''}${c.pr?' pr':''}">
       ${c.moi ? '<div class="fe-photo">PR</div>' : `<img src="${c.img}" alt="" loading="lazy">`}
-      <div class="fe-txt"><b>${echapper(c.n)}</b><small>${c.q}</small><span class="fe-dist">${c.d}</span></div>${badge}
+      <div class="fe-txt">
+        <b>${echapper(c.n)}</b>
+        <small>${cal}${c.q}</small>
+        <span class="fe-dists">${c.d.map(x=>`<span class="fe-dist">${x}</span>`).join('')}</span>
+        <span class="fe-part">${c.p>=10?`<span class="fe-av">${AVATARS.map(a=>`<i style="background:${a}"></i>`).join('')}</span>`:''}<span class="fe-feu">🔥</span>${c.p} participant${c.p>1?'s':''} PR</span>
+      </div>${badge}
     </div>`).join('');
   const cartes = $$('.fe-carte',feListe);
   let prActif = false, interTouche = false;
   function placer(){
     const ordre = [0,1,5,2,3,4]; // PR+ ne change pas la place de la course, seulement sa pastille
-    ordre.forEach((i,rang)=>{ cartes[i].style.top = `calc(${rang} * 25cqw)`; });
+    ordre.forEach((i,rang)=>{ cartes[i].style.top = `calc(${rang} * 30cqw)`; });
     cartes[5].classList.toggle('pr',prActif);
     inter.setAttribute('aria-checked',String(prActif));
   }
@@ -337,9 +344,11 @@
       ${b.moi?'<span class="etiq">★ Votre course</span>':''}
       <span class="bib-in">
         <span class="bib-face" style="${b.img?`background-image:url(${b.img})`:''}">
-          <b>${echapper(b.n)}</b>
+          <span class="bande" aria-hidden="true"></span>
+          <i class="trou t1"></i><i class="trou t2"></i><i class="trou t3"></i><i class="trou t4"></i>
+          <span class="bib-tete"><b>${echapper(b.n)}</b>${b.o==='Nouveau PR'?'<img class="bib-pr" src="img/logo-pr-blanc.png" alt="PR">':''}</span>
           <span class="grosse">${b.d}<em>K</em></span>
-          <span class="pil">${b.moi?'<span class="t-moi"></span>':b.t}</span>
+          <span class="pil"><span class="med">🏅</span>${b.moi?'<span class="t-moi"></span>':(b.o==='Finisher'?'Finisher':b.t)}</span>
         </span>
         <span class="bib-dos">
           <span>${b.moi?'🎯 Objectif atteint':(b.o==='Nouveau PR'?'🏆 ':'🎯 ')+b.o}</span>
