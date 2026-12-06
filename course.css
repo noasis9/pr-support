@@ -647,3 +647,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 @keyframes compte-flash{0%{background-color:rgba(34,212,107,.5)}100%{background-color:rgba(34,212,107,0)}}
 .pistolet.tic{animation:pistolet-tic .35s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pistolet-tic{0%{transform:scale(.94)}100%{transform:scale(1)}}
+
+/* Pastille chrono : centrée entre le bas de la distance et le bas du dossard */
+.bib-face{padding-bottom:0}
+.bib-face .pil{margin-top:auto;margin-bottom:auto}

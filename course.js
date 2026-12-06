@@ -345,13 +345,13 @@
   /* ═════ KM 4 · mur des dossards ═════ */
   const DOSSARDS = [
     {moi:true, n:'Votre course', d:'10', img:''},
-    {n:'10Km des Champs-Élysées', d:'10', t:'38:12', img:'img/photo-champs-elysees.webp', o:'Objectif atteint'},
-    {n:'Saucony 10Km de la Tour Eiffel', d:'10', t:'41:05', img:'img/course-saucony.jpg', o:'Nouveau PR'},
-    {n:'Les Foulées de Vincennes', d:'5', t:'19:48', img:'img/course-vincennes.jpg', o:'Objectif atteint'},
-    {n:'Seine-Marathon 76', d:'21', t:'1:32:10', img:'img/course-seine.jpg', o:'97 % de l’objectif'},
-    {n:'Marathon Vert Rennes', d:'42', t:'3:14:37', img:'img/course-rennes.jpg', o:'Finisher'},
-    {n:'10km Paris 17 Onatera', d:'10', t:'43:30', img:'img/course-paris17.jpg', o:'Objectif atteint'},
-    {n:'Saucony 10Km de la Tour Eiffel', d:'10', t:'42:51', img:'img/course-saucony.jpg', o:'Finisher', annee:'2025'}
+    {n:'10Km des Champs-Élysées', d:'10', t:'52:40', img:'img/photo-champs-elysees.webp', o:'Objectif atteint'},
+    {n:'Saucony 10Km de la Tour Eiffel', d:'10', t:'55:18', img:'img/course-saucony.jpg', o:'Nouveau PR'},
+    {n:'Les Foulées de Vincennes', d:'5', t:'27:45', img:'img/course-vincennes.jpg', o:'Objectif atteint'},
+    {n:'Seine-Marathon 76', d:'21', t:'1:58:32', img:'img/course-seine.jpg', o:'97 % de l’objectif'},
+    {n:'Marathon Vert Rennes', d:'42', t:'4:12:09', img:'img/course-rennes.jpg', o:'Finisher'},
+    {n:'10km Paris 17 Onatera', d:'10', t:'54:06', img:'img/course-paris17.jpg', o:'Objectif atteint'},
+    {n:'Saucony 10Km de la Tour Eiffel', d:'10', t:'57:23', img:'img/course-saucony.jpg', o:'Finisher', annee:'2025'}
   ];
   const mur = $('#mur');
   mur.innerHTML = DOSSARDS.map((b,i)=>`
