@@ -43,6 +43,7 @@
     const p5 = $('#passage5'); if(p5) p5.textContent = chrono(5*a).replace(':','’');
     if(depuisClic && !objectifTouche) choisirObjectif(10*a);
     majBibMoi();
+    if(typeof simSuitAllure==='function') simSuitAllure();
     maj();
   }
   boutonsAllure.forEach(b=>b.addEventListener('click',()=>majAllure(+b.dataset.allure,true)));
@@ -377,6 +378,26 @@
   const vus = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('vu'); vus.unobserve(e.target); } }),{threshold:.12});
   $$('.bib',mur).forEach(b=>vus.observe(b));
   function majBibMoi(){ $$('.t-moi').forEach(el=>el.textContent = chrono(10*allure)); }
+
+  /* ═════ KM 2 · simulateur : un coureur rejoint la course ═════ */
+  const simRange = $('#simObjRange'), simAjout = $('#simAjout'), simIns = $('.sim-ins');
+  let simObjTouche = false;
+  function majSimObj(){ const t = chrono(+simRange.value); $('#simObj').textContent = t; $('#simPil').textContent = t; }
+  if(simRange){
+    simRange.addEventListener('input',()=>{ simObjTouche = true; majSimObj(); });
+    const depart = Date.now() + 64*86400e3 + 5*3600e3 + 12*60e3 + 8e3;
+    let tic = null;
+    const majCompte = ()=>{ const s = Math.max(0,Math.round((depart-Date.now())/1000)); $('#simCompte').textContent = `${Math.floor(s/86400)} j ${deux(Math.floor(s%86400/3600))}:${deux(Math.floor(s%3600/60))}:${deux(s%60)}`; };
+    simAjout.addEventListener('click',()=>{
+      const ajoute = simIns.classList.toggle('ajoute');
+      $('.lib',simAjout).textContent = ajoute ? 'Ajoutée à ses courses' : 'Ajouter à mes courses';
+      $('.plus',simAjout).textContent = ajoute ? '✓' : '＋';
+      simAjout.setAttribute('aria-pressed',String(ajoute));
+      if(ajoute){ majCompte(); tic = setInterval(majCompte,1000); if(navigator.vibrate) navigator.vibrate(30); }
+      else { clearInterval(tic); }
+    });
+  }
+  function simSuitAllure(){ if(simRange && !simObjTouche){ simRange.value = borner(Math.round(10*allure/30)*30,1800,5400); majSimObj(); } }
 
   /* ═════ Démarrage ═════ */
   majNom();

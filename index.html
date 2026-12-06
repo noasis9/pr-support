@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="vitrine.css?v=20261206b">
-<link rel="stylesheet" href="course.css?v=20261206b">
+<link rel="stylesheet" href="vitrine.css?v=20261206d">
+<link rel="stylesheet" href="course.css?v=20261206d">
 </head>
 <body>
 
@@ -135,6 +135,33 @@
       <div>
         <div class="km-tete rv"><div class="borne"><small>KM</small>2</div><h2>Rejoindre sa course</h2></div>
         <p class="intro rv">Le coureur ajoute votre course à son profil avec son objectif de temps. Son dossard apparaît dans le fil de ses amis, avec le compte à rebours jusqu’au départ.</p>
+        <div class="sim-ins rv" style="--d:.08s" aria-label="Simulateur : un coureur rejoint votre course">
+          <p class="sim-titre">Simulez : un coureur rejoint <span class="nom-course">votre course</span></p>
+          <div class="sim-corps">
+            <div class="sim-cmd">
+              <div class="sim-obj"><span>🎯 Son objectif</span><b id="simObj">45:00</b></div>
+              <input type="range" id="simObjRange" min="1800" max="5400" step="30" value="2700" aria-label="Objectif de temps sur 10 km">
+              <button type="button" class="sim-bouton" id="simAjout"><span class="plus">＋</span> <span class="lib">Ajouter à mes courses</span></button>
+              <div class="sim-apres" id="simApres">
+                <p><span class="sim-pic">⏱</span>Départ dans <b id="simCompte">64 j 00:00:00</b></p>
+                <p><span class="sim-av" aria-hidden="true"><i></i><i></i><i></i></span>Dans le fil de ses amis</p>
+              </div>
+            </div>
+            <div class="sim-scene">
+              <div class="sim-place">Son dossard<br>apparaîtra ici</div>
+              <div class="bib-sim" id="simBib" aria-hidden="true">
+                <span class="bib-face">
+                  <span class="bande"></span>
+                  <i class="trou t1"></i><i class="trou t2"></i><i class="trou t3"></i><i class="trou t4"></i>
+                  <span class="bib-tete"><b class="nom-course">Votre course</b></span>
+                  <span class="sim-j">J-64</span>
+                  <span class="grosse">10<em>K</em></span>
+                  <span class="pil"><span class="med">🎯</span><span id="simPil">45:00</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
         <p class="pour-vous rv"><b><span class="emo">🎁</span>Pour vous</b>Chaque inscrit fait connaître votre course à tout son entourage.</p>
       </div>
       <div class="visuel-centre rv" style="--d:.1s">
@@ -354,7 +381,7 @@
   </section>
 </main>
 
-<script src="site.js?v=20261206b"></script>
-<script src="course.js?v=20261206b"></script>
+<script src="site.js?v=20261206d"></script>
+<script src="course.js?v=20261206d"></script>
 </body>
 </html>
