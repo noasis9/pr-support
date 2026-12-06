@@ -667,7 +667,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 .depart .defi{max-width:none;white-space:nowrap;font-size:clamp(17px,4.9vw,26px)}
 
 /* KM5 : carte plus large, chiffre + « participants » collés à la flamme */
-@media (min-width:1001px){ #km5 .grille-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+@media (min-width:1001px){ #km5 .grille-2{grid-template-columns:minmax(0,1.092fr) minmax(0,.908fr)} }
 .demo-ligue .nb{flex:none;gap:8px}
 .demo-ligue .nb b{min-width:0;text-align:left}
 .demo-ligue .tete > :last-child{flex:none}
@@ -719,3 +719,12 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 @media (prefers-reduced-motion:reduce){ .bib-sim,.sim-apres{transition:none} }
 #km2 .grille-2 > *{min-width:0}
 @media (max-width:1000px){ #km2 .grille-2{grid-template-columns:minmax(0,1fr)} }
+/* KM5 : carte à 444 px, le haut de la carte s’adapte à sa largeur pour que tout tienne de 0 à 600 */
+.demo-ligue{container-type:inline-size}
+@media (min-width:641px){
+  .demo-ligue .nb{gap:min(8px,1.5cqw)}
+  .demo-ligue .nb b{font-size:min(46px,10cqw)}
+  .demo-ligue .nb .feu{font-size:min(34px,8cqw)}
+  .demo-ligue .nb > span:last-child{font-size:min(18px,4cqw)}
+  .demo-ligue .badge-ligue{font-size:min(15px,3.6cqw);padding:min(8px,1.9cqw) min(15px,3.1cqw);gap:min(7px,1.6cqw)}
+}
