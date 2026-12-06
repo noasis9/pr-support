@@ -206,7 +206,7 @@
     })(debut);
   }
 
-  /* ═════ KM 6 · léger zoom de la photo partenaire ═════ */
+  /* ═════ KM 8 · léger zoom de la photo partenaire ═════ */
   const carte = $('#cartePartenaire'), photo = $('.photo',carte);
   document.addEventListener('pr:defile',()=>{
     if(reduit) return;
