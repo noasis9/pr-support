@@ -217,7 +217,7 @@
   const cartes = $$('.fe-carte',feListe);
   let prActif = false, interTouche = false;
   function placer(){
-    const ordre = prActif ? [5,0,1,2,3,4] : [0,1,2,3,4,5];
+    const ordre = [0,1,5,2,3,4]; // PR+ ne change pas la place de la course, seulement sa pastille
     ordre.forEach((i,rang)=>{ cartes[i].style.top = `calc(${rang} * 25cqw)`; });
     cartes[5].classList.toggle('pr',prActif);
     inter.setAttribute('aria-checked',String(prActif));
