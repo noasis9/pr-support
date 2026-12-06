@@ -659,3 +659,6 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* Découvrir : logo PR+ dans la ligne des participants, calé à droite */
 .fe-part{width:100%}
 .fe-carte .fe-badge{position:static;margin-left:auto;line-height:1}
+
+/* Dossards résultats : vraies photos PR, voile allégé (2026-12-05) */
+.bib-face::before{background:linear-gradient(180deg,rgba(0,10,40,.34),rgba(0,10,40,0) 40%,rgba(0,10,40,.16))}
