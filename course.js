@@ -254,7 +254,7 @@
     if(s){
       barreL.style.width = Math.min(100,n/s.min*100)+'%';
       compteur.textContent = `${n} / ${s.min}`;
-      const m = s.min-n; encore.textContent = `Encore ${m} inscrit${m>1?'s':''} pour la ligue ${s.nom}`;
+      const m = s.min-n; encore.textContent = `Encore ${m} pour la ligue ${s.nom}`;
     } else { barreL.style.width = '100%'; compteur.textContent = `${n}`; encore.textContent = 'Ligue maximale atteinte ✨'; }
     puces.forEach(p=>p.classList.toggle('atteinte', n >= +p.dataset.min));
   }
