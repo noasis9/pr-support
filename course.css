@@ -662,3 +662,6 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 
 /* Dossards résultats : vraies photos PR, voile allégé (2026-12-05) */
 .bib-face::before{background:linear-gradient(180deg,rgba(0,10,40,.34),rgba(0,10,40,0) 40%,rgba(0,10,40,.16))}
+
+/* Phrase du départ : une seule ligne */
+.depart .defi{max-width:none;white-space:nowrap;font-size:clamp(17px,4.9vw,26px)}
