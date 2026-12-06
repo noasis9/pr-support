@@ -740,3 +740,6 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 @media (prefers-reduced-motion:reduce){ .sim-nouvel{transition:none} }
 .bib-sim .bib-face > .bib-tete{position:absolute;top:5.5cqw;left:9cqw;right:7cqw}
 .bib-sim .bib-face{padding-bottom:7.8cqw}
+/* KM2 : distance au centre exact du dossard, objectif au milieu entre la distance et le bas */
+.bib-sim .bib-face > .grosse{position:absolute;margin:0;left:51%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.bib-sim .bib-face > .pil{position:absolute;margin:0;left:51%;top:calc(75% + 4.04cqw);transform:translate(-50%,-50%);white-space:nowrap}
