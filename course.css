@@ -744,3 +744,13 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 .bib-sim .bib-face > .grosse{position:absolute;margin:0;left:51%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 .bib-sim .bib-face > .pil{position:absolute;margin:0;left:51%;top:calc(75% + 4.04cqw);transform:translate(-50%,-50%);white-space:nowrap}
 #tour{display:none}
+
+/* Sur ordinateur, la piste kilométrique remplace la barre de défilement (2026-12-07) */
+@media (min-width:1001px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+  .piste .rail{pointer-events:auto;cursor:pointer}
+  .piste .rail::before{content:"";position:absolute;left:-10px;right:-10px;top:0;bottom:0}
+  .piste .coureur{pointer-events:auto;cursor:grab;touch-action:none}
+  .piste .coureur.tenu{cursor:grabbing;transform:scale(1.12)}
+}

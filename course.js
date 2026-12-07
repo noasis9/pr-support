@@ -101,6 +101,22 @@
   boutonsBornes.forEach(b=>b.addEventListener('click',()=>scrollTo({top:+b.dataset.k===0?0:marques[+b.dataset.k]+2, behavior:reduit?'auto':'smooth'})));
 
   const coureur = $('#coureur'), rempli = $('#pisteRempli'), barreProg = $('#barreProg');
+
+  /* La piste remplace la barre de défilement : clic sur le rail ou glisser le coureur */
+  const piste = $('#piste'), rail = $('.rail',piste);
+  function yDeDistance(dd){
+    dd = borner(dd,0,10); if(!marques.length) return 0;
+    if(dd >= 10) return marques[10] + 2;
+    const k = Math.floor(dd), f = dd - k;
+    return marques[k] + f*(marques[k+1]-marques[k]) + (k||f ? 1 : 0);
+  }
+  const distanceSouris = e=>{ const r = rail.getBoundingClientRect(); return (e.clientY - r.top)/r.height*10; };
+  let glisse = false;
+  rail.addEventListener('click',e=>scrollTo({top:yDeDistance(distanceSouris(e)), behavior:reduit?'auto':'smooth'}));
+  coureur.addEventListener('pointerdown',e=>{ glisse = true; coureur.setPointerCapture(e.pointerId); coureur.classList.add('tenu'); document.documentElement.style.scrollBehavior='auto'; e.preventDefault(); });
+  coureur.addEventListener('pointermove',e=>{ if(glisse) scrollTo({top:yDeDistance(distanceSouris(e)), behavior:'auto'}); });
+  const lacher = ()=>{ glisse = false; coureur.classList.remove('tenu'); document.documentElement.style.scrollBehavior=''; };
+  coureur.addEventListener('pointerup',lacher); coureur.addEventListener('pointercancel',lacher);
   const mDist = $('#mDist'), mTemps = $('#mTemps'), mBpm = $('#mBpm'), montre = $('#montre');
   let d = 0, kmMax = 0, fini = false, raccourci = false, premiere = true, arretCourse;
 
