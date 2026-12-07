@@ -754,3 +754,63 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .piste .coureur{pointer-events:auto;cursor:grab;touch-action:none}
   .piste .coureur.tenu{cursor:grabbing;transform:scale(1.12)}
 }
+
+/* ── KM 8 : carte partenaire refaite (2026-12-07) : pleine largeur, photo réduite, vignette Découvrir ── */
+#km8 .partenaire{max-width:none;min-height:0;grid-template-columns:minmax(0,.62fr) minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+#km8 .partenaire .photo{min-height:340px}
+#km8 .partenaire .photo::after{background:linear-gradient(90deg,rgba(0,91,253,0) 45%,rgba(0,91,253,.75) 82%,#005BFD 100%),linear-gradient(0deg,rgba(0,40,150,.35),transparent 40%)}
+#km8 .partenaire .duo{left:18px;bottom:18px;gap:8px}
+#km8 .partenaire .duo .tuile{width:54px;height:54px;border-radius:15px;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+#km8 .partenaire .duo .tuile.dk{padding:6px}
+#km8 .partenaire .duo b{font-size:18px}
+#km8 .partenaire .contenu{padding:34px 18px 34px 30px}
+#km8 .partenaire h3{margin-top:16px;font-size:clamp(22px,2.1vw,28px)}
+#km8 .partenaire .contenu > p{margin-top:10px;font-size:15.5px;line-height:1.5}
+#km8 .partenaire .mis{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+#km8 .partenaire .mis li{display:flex;align-items:center;gap:11px;font-weight:600;font-size:14.5px;line-height:1.3}
+#km8 .partenaire .mis span{flex:none;width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:15px}
+#km8 .apercu{position:relative;z-index:1;padding:34px 30px 34px 12px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#km8 .apercu > small{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+#km8 .apercu-note{margin:0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+#km8 .apercu-note b{color:#fff}
+/* La vignette, fidèle à l’app */
+.vignette{display:flex;height:118px;border-radius:18px;overflow:hidden;background:#fff;color:#111;
+  box-shadow:0 0 0 3px rgba(242,211,107,.9),0 22px 44px -16px rgba(0,10,60,.55);transform:rotate(-1.5deg)}
+.vignette .v-photo{width:112px;height:100%;object-fit:cover;flex:none}
+.vignette .v-txt{min-width:0;flex:1;padding:10px 12px 10px 13px;display:flex;flex-direction:column;justify-content:space-between}
+.vignette b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.vignette .v-date{display:flex;align-items:center;gap:5px;font-size:12px;color:#7A7F8C;white-space:nowrap}
+.vignette .v-date svg{width:12px;height:12px;flex:none;color:#8A8F9C}
+.vignette .v-dist{align-self:flex-start;padding:2px 9px;border-radius:99px;background:#E6EEFF;color:#005BFD;font-size:11.5px;font-weight:800}
+.vignette .v-part{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.vignette .v-av{display:flex;margin-right:3px}
+.vignette .v-av i{width:15px;height:15px;border-radius:50%;border:2px solid #fff;margin-left:-6px}
+.vignette .v-av i:first-child{margin-left:0;background:#FF6B6B}.vignette .v-av i:nth-child(2){background:#4C8DFF}.vignette .v-av i:nth-child(3){background:#2E3A59}
+.vignette .v-feu{font-size:12px;transform:translateY(-1px)}
+.vignette .v-pr{margin-left:auto;display:flex;align-items:center;gap:1px;font-style:italic;font-weight:900;color:#005BFD;font-size:14px;line-height:1}
+.vignette .v-pr img{height:12px;width:auto;filter:brightness(0) saturate(100%) invert(24%) sepia(98%) saturate(4300%) hue-rotate(218deg) brightness(101%) contrast(104%)}
+@media (max-width:1240px) and (min-width:1001px){
+  #km8 .partenaire{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr)}
+  #km8 .partenaire .photo{grid-row:span 2}
+  #km8 .partenaire .contenu{padding-bottom:6px}
+  #km8 .apercu{grid-column:2;padding:12px 30px 30px}
+  #km8 .vignette{max-width:400px}
+}
+@media (max-width:1000px){
+  #km8 .partenaire{grid-template-columns:minmax(0,1fr)}
+  #km8 .partenaire .photo{min-height:200px}
+  #km8 .partenaire .photo::after{background:linear-gradient(0deg,#005BFD 0%,rgba(0,91,253,.35) 45%,rgba(0,91,253,0) 75%)}
+  #km8 .partenaire .contenu{padding:6px 24px 8px}
+  #km8 .apercu{padding:16px 24px 28px;align-items:stretch}
+  #km8 .vignette{max-width:380px;transform:none}
+}
+/* Vignette : s'adapte aux petites largeurs (le logo PR+ reste toujours visible) */
+#km8 .apercu{container-type:inline-size}
+.vignette .v-photo{width:clamp(78px,32%,112px)}
+.vignette .v-pr{flex:none}
+@container (max-width:340px){
+  .vignette .v-av{display:none}
+  .vignette .v-txt{padding:9px 10px 9px 11px}
+  .vignette b{font-size:13.5px}
+}
+.vignette .v-part{min-width:0;overflow:hidden}
