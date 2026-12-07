@@ -122,7 +122,8 @@
 
   function maj(){
     if(!marques.length) return;
-    if(!fini) d = distance(scrollY);
+    d = distance(scrollY); // la piste suit toujours le défilement, même après l’arrivée
+    if(fini) coureur.classList.toggle('fini', d >= 9.95);
     if(premiere){ premiere = false; raccourci = d > .5; kmMax = Math.floor(d); }
     mDist.textContent = virgule(d);
     mTemps.textContent = chrono(d*allure);
@@ -133,9 +134,9 @@
     boutonsBornes.forEach((b,k)=>{ b.classList.toggle('passe', k <= d + .001); b.classList.toggle('ici', k===ici); });
     sections.forEach((s,k)=>s.classList.toggle('passe', k>0 && d >= k + .12));
     majCardio();
+    coureur.classList.add('court'); clearTimeout(arretCourse);
+    arretCourse = setTimeout(()=>coureur.classList.remove('court'), 220);
     if(!fini){
-      coureur.classList.add('court'); clearTimeout(arretCourse);
-      arretCourse = setTimeout(()=>coureur.classList.remove('court'), 220);
       const k = Math.floor(d);
       if(k > kmMax){
         kmMax = k;
@@ -147,8 +148,9 @@
 
   /* Cardio : monte avec les kilomètres */
   function majCardio(){
-    const base = fini ? 178 : 96 + d*8.4;
-    const bpm = Math.round(base + (d>0 && !fini ? Math.sin(performance.now()/900)*3 : 0));
+    const auBout = fini && d >= 9.95;
+    const base = auBout ? 178 : 96 + d*8.4;
+    const bpm = Math.round(base + (d>0 && !auBout ? Math.sin(performance.now()/900)*3 : 0));
     mBpm.textContent = bpm;
     montre.style.setProperty('--bat', (60/bpm).toFixed(2)+'s');
   }
