@@ -817,4 +817,4 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* Départ : éclaircissement du haut atténué (2026-12-07) */
 .depart{background:radial-gradient(1000px 560px at 85% 10%,rgba(130,180,255,.2),transparent 60%),linear-gradient(160deg,#2F7BFF 0%,#005BFD 42%,#0035C8 78%,#00228F 100%)}
 .depart h1 .dore{white-space:nowrap}
-@media (max-width:370px){ .depart h1 .dore{white-space:normal} }
+@media (max-width:440px){ .depart h1 .dore{white-space:normal} }
