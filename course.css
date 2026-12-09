@@ -830,3 +830,6 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
   .col-visuel .tel-depart.t-gauche{margin-top:40px}
   .col-visuel .p-or{margin-top:20px;font-size:11.5px;padding:7px 12px}
 }
+/* Titre « Donnez vie… » (2026-12-09) : la partie dorée peut passer à la ligne */
+.depart h1 .dore{white-space:normal;display:inline-block}
+@media (max-width:370px){ .depart h1{font-size:34px} }
