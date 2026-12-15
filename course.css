@@ -833,3 +833,7 @@ nav.haut .contact:hover{background:rgba(255,255,255,.24)}
 /* Titre « Donnez vie… » (2026-12-09) : la partie dorée peut passer à la ligne */
 .depart h1 .dore{white-space:normal;display:inline-block}
 @media (max-width:370px){ .depart h1{font-size:34px} }
+
+/* Espace entre les blocs remis à la norme web (2026-12-14) : 96 px ordinateur → 64 px mobile */
+.km{padding:clamp(64px,8vw,96px) 0}
+@media (max-width:1000px){ .km{padding:clamp(64px,8vw,80px) 0} }
